@@ -299,6 +299,7 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
 .buy-stage[data-cover="hardcover"] .book { border-radius: 4px 12px 12px 4px; box-shadow: 0 30px 50px -20px rgba(40,49,57,.5), 6px 6px 0 0 #1E3B32, 12px 12px 0 -2px #fff; outline: 3px solid rgba(255,255,255,.18); outline-offset: -9px; }
 .binds { display: grid; gap: 10px; border: 0; padding: 0; margin: 0 0 32px; min-width: 0; }
 .bind { position: relative; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r-ctl); cursor: pointer; background: var(--card); }
+.bind[hidden] { display: none; }
 .bind:hover { border-color: #86868B; }
 .bind input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .bind:has(input:checked) { border-color: var(--action); box-shadow: inset 0 0 0 1px var(--action); }
@@ -425,7 +426,7 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
   <div class="wrap">
     <h1>모아온</h1>
     <p class="hero-sub">펼치면 부모님 목소리가 들리는 책.</p>
-    <p class="hero-price">실물 책 <span data-from-price>79만원</span>부터 · 지금은 결제 없이 사전 예약</p>
+    <p class="hero-price">실물 책 <span data-from-price>39,900원</span>부터 · 목소리 QR 책은 149,000원 · 지금은 결제 없이 사전 예약</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#buy" data-cta="hero">구성 고르기</a>
       <a class="link-more" href="#inside" data-sample="hero">책 안쪽 보기 <span aria-hidden="true">›</span></a>
@@ -494,7 +495,7 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
     <article class="tile" role="listitem">
       <span class="tile-no">4</span>
       <h3>책을 받고, QR로 다시 듣습니다.</h3>
-      <p>이야기는 어린 시절부터 지금까지 순서대로 엮이고, 이야기마다 그날의 녹음이 QR로 남습니다.</p>
+      <p>이야기는 어린 시절부터 지금까지 순서대로 엮이고, 이야기마다 그날의 녹음이 QR로 남습니다. (Standard 이상)</p>
       <div class="tile-visual scan" aria-hidden="true"><svg class="qr" data-qr viewBox="0 0 25 25"></svg><div><b>QR을 찍으면</b><span>어머니 목소리로 재생</span></div></div>
     </article>
   </div>
@@ -616,7 +617,7 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
     <h2><b>모아온의 약속.</b> 부모님의 목소리는 가족의 것입니다.</h2>
     <div class="promise-grid">
       <div class="card promise"><svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16l-1 4z"/><path d="M3 3l18 18"/></svg><h3>글쓰기도, 앱 설치도 없습니다.</h3><p>휴대폰으로 온 링크를 누르고 말씀하시면 됩니다. 회원가입과 비밀번호도 필요 없습니다.</p></div>
-      <div class="card promise"><svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>AI 학습에 쓰지 않습니다.</h3><p>녹음과 이야기는 책을 만드는 데에만 씁니다.</p></div>
+      <div class="card promise"><svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>동의 없이 AI 학습에 쓰지 않습니다.</h3><p>녹음과 이야기는 책을 만드는 데 씁니다. 인식 개선에는 따로 동의한 음성만 씁니다.</p></div>
       <div class="card promise"><svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><h3>원본 녹음을 내려받을 수 있습니다.</h3><p>정리된 글과 녹음 원본을 언제든 가족의 기기에 저장할 수 있습니다.</p></div>
       <div class="card promise"><svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.5c3 .2 6 2.4 6 5.5"/></svg><h3>초대한 가족만 봅니다.</h3><p>기록은 가족 밖으로 공개되지 않고 암호화해 보관하며, 원하실 때 삭제할 수 있습니다.</p></div>
     </div>
@@ -631,7 +632,7 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
     <div class="diff card">
       <div class="diff-head" aria-hidden="true"><span></span><b class="ours">모아온</b><b>자서전 대필</b></div>
       <dl class="diff-list">
-        <div><dt>책 속의 목소리</dt><dd class="ours"><span class="sr-only">모아온: </span>이야기마다 QR을 찍으면 부모님 목소리가 나옵니다</dd><dd><span class="sr-only">자서전 대필: </span>업체마다 달라요</dd></div>
+        <div><dt>책 속의 목소리</dt><dd class="ours"><span class="sr-only">모아온: </span>이야기마다 QR을 찍으면 부모님 목소리가 나옵니다 (Standard 이상)</dd><dd><span class="sr-only">자서전 대필: </span>업체마다 달라요</dd></div>
         <div><dt>글의 말투</dt><dd class="ours"><span class="sr-only">모아온: </span>말씀하신 말투를 살려 정리하고, 가족이 읽고 고칩니다</dd><dd><span class="sr-only">자서전 대필: </span>작가가 인터뷰를 바탕으로 글을 씁니다</dd></div>
         <div><dt>인터뷰 방식</dt><dd class="ours"><span class="sr-only">모아온: </span>만날 날을 잡지 않고, 휴대폰 링크로 편한 시간에 답합니다</dd><dd><span class="sr-only">자서전 대필: </span>작가와 인터뷰합니다 (방식은 업체마다 달라요)</dd></div>
         <div><dt>이야기를 모으는 순서</dt><dd class="ours"><span class="sr-only">모아온: </span>어린 시절부터 살아온 순서대로, 매일 조금씩</dd><dd><span class="sr-only">자서전 대필: </span>업체마다 달라요</dd></div>
@@ -640,7 +641,7 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
     </div>
     <div class="diff-note card">
       <h3>자서전 대필이 더 잘 맞는 경우</h3>
-      <p>전문 작가가 직접 만나 깊이 인터뷰하고 문장을 처음부터 써 주기를 바란다면 자서전 대필이 더 잘 맞을 수 있습니다. 모아온은 부모님 말씀을 살려 정리하는 방식이며, 혼자 답하기 어려우시면 인터뷰어 연결을 더할 수 있습니다.</p>
+      <p>전문 작가가 직접 만나 깊이 인터뷰하고 문장을 처음부터 써 주기를 바란다면 자서전 대필이 더 잘 맞을 수 있습니다. 모아온은 부모님 말씀을 살려 정리하는 방식이며, 혼자 답하기 어려우시면 심층 인터뷰가 포함된 Premium을 고를 수 있습니다.</p>
     </div>
     <p class="caption">다른 서비스의 내용은 업체마다 다를 수 있어, 확인한 내용만 적었습니다.</p>
   </div>
@@ -651,19 +652,19 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
   <div class="wrap narrow reveal">
     <h2><b>자주 묻는 질문.</b></h2>
     <div class="faq-list">
-      <details open><summary>AI가 우리 부모님 이야기를 학습하나요?</summary><p>아니요. 부모님의 목소리와 이야기는 AI 학습에 사용되지 않습니다. 말씀을 글로 옮기고 정리하는 등 책을 만드는 데에만 사용합니다.</p></details>
+      <details open><summary>AI가 우리 부모님 이야기를 학습하나요?</summary><p>따로 동의하지 않으면 학습에 쓰지 않습니다. 부모님의 목소리와 이야기는 말씀을 글로 옮기고 정리하는 등 책을 만드는 데 사용합니다. 음성 인식 개선에는 별도로 동의하신 음성만 씁니다.</p></details>
       <details><summary>지금 신청하면 바로 결제되나요?</summary><p>아니요. 지금은 사전 예약만 받고 있어 결제되지 않습니다. 정식 오픈 때 연락을 받으신 뒤 이용 여부를 정하시면 됩니다.</p></details>
       <details><summary>신청은 제가 하는데, 부모님은 어떻게 시작하시나요?</summary><p>자녀분이 신청하면 부모님 휴대폰에 녹음 링크를 하나 보내 드립니다. 링크를 열 때마다 오늘 여쭤볼 질문이 어린 시절부터 살아온 순서대로 몇 개씩 나오고, 답하지 못한 질문은 다음 날 이어서 나옵니다. 부모님이 녹음하신 이야기는 신청하신 분과 초대한 가족도 듣고 읽을 수 있습니다.</p></details>
       <details><summary>사전 예약을 하면 무엇이 달라지나요?</summary><p>정식 오픈 소식과 확정 가격을 가장 먼저 받습니다. 그 외의 혜택은 아직 정하지 않았고, 정해지면 사전 예약자께 먼저 알려 드립니다.</p></details>
-      <details><summary>부모님이 스마트폰을 잘 못 다루셔도 괜찮을까요?</summary><p>카카오톡이나 문자로 온 링크를 누르고 녹음 버튼만 누르면 되도록 만들고 있습니다. 직접 하시기 어렵다면 인터뷰어 연결을 더하실 수 있습니다.</p></details>
+      <details><summary>부모님이 스마트폰을 잘 못 다루셔도 괜찮을까요?</summary><p>카카오톡이나 문자로 온 링크를 누르고 녹음 버튼만 누르면 되도록 만들고 있습니다. 직접 하시기 어렵다면 가족이 곁에서 함께 녹음하시거나, 심층 인터뷰가 포함된 Premium을 고르실 수 있습니다.</p></details>
       <details><summary>사투리나 발음도 잘 알아듣나요?</summary><p>사투리와 어르신의 말투를 얼마나 정확하게 옮기는지는 정식 오픈 전에 실제 녹음으로 확인할 예정입니다. 글로 옮긴 내용은 가족이 고칠 수 있고, 원래 목소리는 그대로 QR로 남습니다.</p></details>
       <details><summary>말씀하고 싶지 않은 이야기는 빼도 되나요?</summary><p>네. 답하고 싶지 않은 질문은 넘기면 되고, 부모님과 가족이 원치 않는 이야기는 책에서 뺄 수 있게 할 계획입니다.</p></details>
       <details><summary>시작부터 책을 받기까지 얼마나 걸리나요?</summary><p>매일 조금씩 답하며 살아온 순서대로 이야기를 쌓는 방식이라 몇 주 이상이 걸립니다. 정확한 기간과 인쇄·배송 일정은 정식 오픈 전에 정해 사전 예약자께 먼저 안내합니다.</p></details>
       <details><summary>서비스가 문을 닫으면 기록은 어떻게 되나요?</summary><p>녹음 원본과 글은 언제든 내려받을 수 있게 할 계획이고, 실물 책은 그대로 남습니다. 서비스를 종료하게 되면 내려받을 기간을 충분히 두고 미리 알려 드립니다.</p></details>
       <details><summary>가격은 이대로 확정인가요?</summary><p>아직 확정되지 않은 예상 가격입니다. 사전 예약과 조사 결과를 반영해 조정될 수 있으며, 확정되면 사전 예약자께 먼저 안내합니다.</p></details>
       <details><summary>책 없이 녹음과 글로만 남길 수 있나요?</summary><p>모아온은 실물 책을 기본으로 합니다. 녹음과 정리된 글은 책과 함께 보관하고 내려받을 수 있습니다.</p></details>
-      <details><summary>제본과 전자책은 어떻게 고르나요?</summary><p>제본은 기본 제본, 스프링 제본, 하드커버와 화보 페이지 가운데 하나를 고릅니다. 전자책은 추가로 신청할 수 있고, 어떤 형식으로 드릴지는 정식 오픈 전에 안내합니다. 제본과 추가 선택의 가격도 아직 확정되지 않은 예상 가격입니다.</p></details>
-      <details><summary>부모님 두 분을 함께 진행할 수 있나요?</summary><p>네. 두 분 모아온은 두 분의 이야기를 각각 기록하고 실물 책 두 권으로 만드는 구성입니다.</p></details>
+      <details><summary>제본과 전자책은 어떻게 고르나요?</summary><p>Basic은 기본 제본과 하드커버 가운데 고를 수 있습니다. 전자책, 사진 화보, 추가 인쇄본, 선물 패키지는 필요한 것만 더합니다. 전자책 형식은 정식 오픈 전에 안내합니다. 가격은 아직 확정되지 않은 예상 가격입니다.</p></details>
+      <details><summary>부모님 두 분을 함께 진행할 수 있나요?</summary><p>네. 책은 부모님 한 분당 한 권씩 만들기 때문에, 두 분을 각각 신청하시면 됩니다.</p></details>
       <details><summary>환불은 어떻게 되나요?</summary><p>지금은 결제가 없어 환불할 금액도 없습니다. 정식 서비스의 환불 기준은 결제 전에 확인하실 수 있도록 안내합니다.</p></details>
     </div>
   </div>
@@ -799,25 +800,26 @@ const CONFIG = {
   formEndpoint: 'https://script.google.com/macros/s/AKfycbyuTwvr-8_o9bCmygEFbW2Av4n4dnyhoak1RqY8njzo-S0BxegI7JAmGhZuCz2-hgkgkA/exec',
   signup: { url: 'https://pxfwsjipjxvafefmgdbk.supabase.co', key: 'sb_publishable_XUi0Id-De-VL6b2L6XDIsw_Xk9mg0Lk' }, // 관리자 서버(Supabase). 이 키는 신청을 넣는 일만 할 수 있다.
   // 기본은 실물 책. 사진관처럼 기본 구성에 원하는 것만 더한다.
-  defaultPackage: 'book',
+  defaultPackage: 'standard',
   packages: [
-    { id: 'book', books: 1, name: '모아온', sub: '목소리가 들리는 실물 책 1권', price: 790000, tag: '추천',
-      features: ['어린 시절부터 살아온 순서대로, 매일 조금씩 질문', '말씀하신 말투를 살려 글로 정리', '실물 책 1권 (기본 제본)', '이야기마다 목소리 QR', '녹음과 글 보관·내려받기'] },
-    { id: 'heritage', books: 2, name: '두 분 모아온', sub: '아버지와 어머니 각각 한 권씩', price: 1390000,
-      features: ['두 분의 이야기를 따로 기록', '실물 책 2권 (기본 제본)', '이야기마다 목소리 QR', '가족과 함께 듣고 읽기'] },
+    { id: 'basic', books: 1, name: 'Basic', sub: 'AI가 정리한 25쪽 책', price: 39900,
+      features: ['어린 시절부터 살아온 순서대로 질문', 'AI가 말씀을 글 초안으로 정리', '실물 책 1권 (25쪽)', '녹음과 글 보관·내려받기'] },
+    { id: 'standard', books: 1, name: 'Standard', sub: '담당자가 편집하고 목소리 QR을 담은 책', price: 149000, tag: '추천',
+      features: ['말씀하신 말투를 살려 담당자가 원고 편집', '실물 책 1권 (60쪽)', '목소리 QR (재생 1년 포함)', '녹음과 글 보관·내려받기'] },
+    { id: 'premium', books: 1, name: 'Premium', sub: '심층 인터뷰로 만드는 100쪽 책', price: 399000,
+      features: ['심층 인터뷰', '실물 책 1권 (100쪽)', '원고 수정 2회', '목소리 QR (재생 1년 포함)'] },
   ],
-  // 제본은 하나만 고른다. 금액은 주문 한 번 기준. proposed: 사용자 확인 전 제안 값
+  // 제본은 하나만 고른다. 금액은 주문 한 번 기준. only: 그 패키지에서만 고를 수 있음
   defaultBinding: 'basic',
   bindings: [
-    { id: 'basic', name: '기본 제본', desc: '단정한 소프트커버 책입니다', price: 0 },
-    { id: 'spring', name: '스프링 제본', desc: '책을 활짝 펼쳐 두고 읽기 편합니다', price: 20000, proposed: true },
-    { id: 'hardcover', name: '하드커버와 화보 페이지', desc: '표지를 하드커버로 바꾸고 사진 화보 페이지를 늘립니다', price: 150000 },
+    { id: 'basic', name: '기본 제본', desc: '패키지에 포함된 기본 제본입니다', price: 0 },
+    { id: 'hardcover', name: '하드커버', desc: '표지를 하드커버로 바꿉니다', price: 29000, only: ['basic'] },
   ],
   addons: [
-    { id: 'ebook', name: '전자책', desc: '휴대폰이나 태블릿으로도 읽을 수 있게 전자책을 함께 드립니다. 형식은 정식 오픈 전에 안내합니다', price: 50000, proposed: true },
-    { id: 'copies', name: '추가 인쇄본', desc: '형제자매 집마다 한 권씩 둘 수 있게 더 인쇄합니다', price: 90000, unit: '권당', qty: true, maxQty: 20 },
+    { id: 'ebook', name: '전자책', desc: '휴대폰이나 태블릿으로도 읽을 수 있게 전자책을 함께 드립니다. 형식은 정식 오픈 전에 안내합니다', price: 9900 },
+    { id: 'photo', name: '사진 화보', desc: '사진 화보 페이지를 더합니다', price: 150000 },
+    { id: 'copies', name: '추가 인쇄본', desc: '형제자매 집마다 한 권씩 둘 수 있게 더 인쇄합니다', price: { basic: 19900, standard: 39000, premium: 99000 }, unit: '권당', qty: true, maxQty: 20 },
     { id: 'gift', name: '선물 패키지', desc: '생신·환갑·칠순·어버이날용 포장, 메시지 카드, 증정 페이지', price: 50000 },
-    { id: 'interview', name: '인터뷰어 연결', desc: '혼자 답하시기 어려운 부모님께 인터뷰어가 대화를 이끌어 드립니다', price: 300000 },
   ],
 };
 
@@ -867,7 +869,8 @@ function track(name, props = {}) {
 const state = { pkg: CONFIG.defaultPackage, binding: CONFIG.defaultBinding, addons: Object.fromEntries(CONFIG.addons.map(a => [a.id, 0])) };
 const pkgOf = id => CONFIG.packages.find(p => p.id === id);
 const bindOf = id => CONFIG.bindings.find(b => b.id === id);
-const addonTotal = () => CONFIG.addons.reduce((s, a) => s + a.price * state.addons[a.id], 0);
+const priceOf = a => (typeof a.price === 'object' ? a.price[state.pkg] : a.price); // 추가 인쇄본은 패키지마다 값이 다르다
+const addonTotal = () => CONFIG.addons.reduce((s, a) => s + priceOf(a) * state.addons[a.id], 0);
 const grandTotal = () => pkgOf(state.pkg).price + bindOf(state.binding).price + addonTotal();
 
 /* 가격 영역 그리기 */
@@ -885,7 +888,7 @@ $('#plans').innerHTML = CONFIG.packages.map(p => `
 const addonHTML = (a, scope) => `
   <div class="addon" data-addon="${a.id}">
     <input type="checkbox" id="${scope}-${a.id}" data-check="${a.id}">
-    <label for="${scope}-${a.id}">${a.name}<span class="price">${a.unit ? a.unit + ' ' : ''}+${won(a.price)}</span></label>
+    <label for="${scope}-${a.id}">${a.name}<span class="price" data-price="${a.id}">${a.unit ? a.unit + ' ' : ''}+${won(priceOf(a))}</span></label>
     <p>${a.desc}</p>
     ${a.qty ? `<div class="qty">
       <span id="${scope}-${a.id}-l">수량</span>
@@ -908,7 +911,7 @@ $('#fPackage').innerHTML = CONFIG.packages.map(p => `<option value="${p.id}">${p
 
 /* 가격이 바뀌어도 문구가 맞도록 설정값에서 계산 */
 const main = CONFIG.packages.find(p => p.tag) || CONFIG.packages[0];
-$('#anchorBook').textContent = `${main.name}(${won(main.price)})에는 실물 책과 이야기마다 부모님 목소리 QR이 기본으로 들어갑니다. 제본과 추가 선택은 원하는 것만 더하세요.`;
+$('#anchorBook').textContent = `${main.name}(${won(main.price)})에는 담당자가 편집한 실물 책과 부모님 목소리 QR이 들어갑니다. 제본과 추가 선택은 원하는 것만 더하세요.`;
 const proposed = [...CONFIG.bindings, ...CONFIG.addons].filter(x => x.proposed).map(x => x.name);
 if (proposed.length) $('#proposedNote').textContent = `${proposed.join('·')} 가격은 아직 정하는 중인 값입니다.`;
 $$('[data-from-price]').forEach(el => { el.textContent = won(Math.min(...CONFIG.packages.map(p => p.price))); });
@@ -923,6 +926,12 @@ function sync() {
   }
   $$('input[name=plan]').forEach(r => { r.checked = r.value === state.pkg; });
   $$('input[data-binding]').forEach(r => { r.checked = r.value === state.binding; });
+  CONFIG.bindings.forEach(x => {
+    const off = !!x.only && !x.only.includes(state.pkg);
+    $$(`[data-bind="${x.id}"]`).forEach(el => { el.hidden = off; });
+    $$(`#fBinding option[value="${x.id}"]`).forEach(o => { o.hidden = o.disabled = off; });
+  });
+  CONFIG.addons.forEach(a => $$(`[data-price="${a.id}"]`).forEach(el => { el.textContent = `${a.unit ? a.unit + ' ' : ''}+${won(priceOf(a))}`; }));
   $('#fPackage').value = state.pkg;
   $('#fBinding').value = state.binding;
   CONFIG.addons.forEach(a => {
@@ -937,7 +946,10 @@ function sync() {
 }
 function setPackage(id) {
   if (state.pkg === id) return;
-  state.pkg = id; sync();
+  state.pkg = id;
+  const only = bindOf(state.binding).only;
+  if (only && !only.includes(id)) state.binding = CONFIG.defaultBinding;
+  sync();
   track('package_select', { package: id, price: pkgOf(id).price });
 }
 function setBinding(id) {
