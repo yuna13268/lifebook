@@ -89,6 +89,7 @@ body.parent .qno{width:38px;height:38px;font-size:20px}
 .qcard small{font-size:calc(var(--fs) - 3px);font-weight:800;color:var(--brand)}
 .qcard h1{margin:6px 0 14px;font-size:var(--fs-q);line-height:1.45}
 .qcard .next{margin-top:4px}
+.qtip{margin:0 0 12px;color:var(--muted);font-size:calc(var(--fs) - 2px);line-height:1.6}
 .qcard .hint{margin:4px 0 6px;padding:10px 12px;background:var(--brand-weak);border-radius:10px;color:var(--brand-dark)}
 .qcard .link{padding-left:0}
 

@@ -22,7 +22,7 @@ const Studio = (() => {
     if(!id){
       const customers=await API.call('GET','/customers');
       return `<header class="bk-head"><div><p class="eyebrow">책 만들기</p><h1>누구의 책을 만들까요?</h1><p class="bk-lead">이름을 누르면 그 분의 책을 만들 수 있어요.</p></div></header>
-      <div class="bk-people">${customers.map(c=>{const n=(c.stories||[]).filter(s=>s.status==='확정').length;return `<a class="bk-person" href="#/studio/${c.id}"><span class="bk-person-book" aria-hidden="true">📖</span><b>${E(c.parent_name)||'이름 없음'}</b><span class="${n?'bk-ok':'bk-no'}">${n?`✓ 책에 넣은 이야기 ${n}편`:'✕ 책에 넣은 이야기 없음'}</span></a>`;}).join('')||'<p class="bk-lead">아직 고객이 없어요. <a href="#/customers">고객</a>에서 먼저 등록해 주세요.</p>'}</div>`;
+      <div class="bk-people">${customers.map(c=>{const n=(c.stories||[]).filter(s=>s.status==='확정').length;return `<a class="bk-person" href="#/studio/${c.id}"><span class="bk-person-book" aria-hidden="true"></span><b>${E(c.parent_name)||'이름 없음'}</b><span class="${n?'bk-ok':'bk-no'}">${n?`✓ 책에 넣은 이야기 ${n}편`:'✕ 책에 넣은 이야기 없음'}</span></a>`;}).join('')||'<p class="bk-lead">아직 고객이 없어요. <a href="#/customers">고객</a>에서 먼저 등록해 주세요.</p>'}</div>`;
     }
     engine=engine||await import('./engine.mjs'); // 원고 점검표(외부 호출 없음)
     const record=await API.call('GET','/customers/'+Number(id));
@@ -61,8 +61,8 @@ const Studio = (() => {
       r.n?line(true,`책에 넣은 이야기 ${r.n}편`,chapterList):'',
       b.parent_agreed?line(true,'부모님 동의 받음'):'',
       ...r.blocks.map(([t,how,href])=>`<li class="bk-no"><span class="bk-mark" aria-hidden="true">✕</span><span><b>${t}</b><small>${how} ${href.startsWith('#bk')?'<button type="button" class="bk-link" data-st="open-consent">열기</button>':`<a href="${href}">바로 가기</a>`}</small></span></li>`),
-      `<li class="bk-info"><span class="bk-mark" aria-hidden="true">🎨</span><span><b>${r.aiReady?'AI가 이야기마다 장면 그림을 그려요':'장마다 기본 그림을 넣어요'}</b><small>${r.aiReady?'이름과 연락처는 가리고 보내요. 못 그리면 기본 그림을 써요.':`${r.aiWhy} → AI 그림 대신 미리 그려 둔 그림을 써요.`}</small></span></li>`,
-      `<li class="bk-info"><span class="bk-mark" aria-hidden="true">🔊</span><span><b>${r.voices?`목소리 QR ${r.voices}편`:'목소리 QR 없음'}</b><small>${r.voices?'QR을 찍으면 부모님 목소리가 나와요.':'고객 화면의 목소리 QR에서 만들면 책에 들어가요.'}</small></span></li>`].join('');
+      `<li class="bk-info"><span class="bk-mark" aria-hidden="true"></span><span><b>${r.aiReady?'AI가 이야기마다 장면 그림을 그려요':'장마다 기본 그림을 넣어요'}</b><small>${r.aiReady?'이름과 연락처는 가리고 보내요. 못 그리면 기본 그림을 써요.':`${r.aiWhy} → AI 그림 대신 미리 그려 둔 그림을 써요.`}</small></span></li>`,
+      `<li class="bk-info"><span class="bk-mark" aria-hidden="true"></span><span><b>${r.voices?`목소리 QR ${r.voices}편`:'목소리 QR 없음'}</b><small>${r.voices?'QR을 찍으면 부모님 목소리가 나와요.':'고객 화면의 목소리 QR에서 만들면 책에 들어가요.'}</small></span></li>`].join('');
     const est=r.n?B.estimatePages({chapters:r.chs,newPage:opts.newPage,fontPt:opts.fontPt,dedication:b.dedication}):0;
     return `<section class="card bk-card"><h2 class="bk-h2">준비됐나요?</h2><ul class="bk-checks">${checks}</ul></section>
     <section class="card bk-card"><h2 class="bk-h2">어떻게 만들까요?</h2>
@@ -80,7 +80,7 @@ const Studio = (() => {
           <label class="bk-field">책 앞에 전할 말<textarea name="dedication" maxlength="3000" placeholder="가족이 직접 적은 한마디">${E(b.dedication)}</textarea></label></details>
       </form>
       <p class="bk-est" id="bk-est">${r.n?`예상 쪽수 <b>약 ${est}쪽</b> · A5 · 본문 ${opts.fontPt}pt`:''}</p>
-      <button type="button" class="bk-big" data-st="make" ${r.ok?'':'disabled aria-disabled="true"'}><span aria-hidden="true">📖</span> 책 만들기</button>
+      <button type="button" class="bk-big" data-st="make" ${r.ok?'':'disabled aria-disabled="true"'}><span aria-hidden="true"></span> 책 만들기</button>
       ${r.ok?'':`<p class="bk-why">✕ ${E(r.blocks[0][0])} 위의 ✕ 줄을 먼저 해결해 주세요.</p>`}
     </section>
     <div id="bk-result" aria-live="polite">${made?resultBar():''}</div>`;
@@ -89,7 +89,7 @@ const Studio = (() => {
     if(!made)return '';
     const exact=made.done&&made.pages, n=exact?made.pages:made.estimate, four=Math.ceil(n/4)*4;
     return `<section class="card bk-card bk-made"><div class="bk-bar"><div><p class="bk-pages">${exact?'쪽수':'예상 쪽수'} <b>${n}쪽</b><small>${exact?`인쇄소에 맡길 때는 4쪽 단위로 맞춰 ${four}쪽이 돼요.`:'쪽을 나누는 중이에요…'}</small></p><p class="bk-meta">A5 · 본문 ${made.fontPt}pt · ${made.newPage?'장마다 새 쪽':'이어 쓰기'} · 이야기 ${made.count}편${made.pics?` · AI 그림 ${made.pics}장`:''}</p></div>
-      <button type="button" class="bk-big bk-pdf" data-st="pdf" ${made.done||made.failed?'':'disabled'}><span aria-hidden="true">🖨</span> PDF로 저장</button></div>
+      <button type="button" class="bk-big bk-pdf" data-st="pdf" ${made.done||made.failed?'':'disabled'}><span aria-hidden="true"></span> PDF로 저장</button></div>
       ${made.note?`<p class="bk-why">${E(made.note)}</p>`:''}
       <p class="hint">PDF로 저장을 누르면 인쇄 창이 열려요. '대상'을 <b>PDF로 저장</b>으로 고르고, 머리글·바닥글은 끄세요. 용지는 A5로 자동으로 맞춰져요.</p></section>`;
   }
@@ -97,7 +97,7 @@ const Studio = (() => {
   function agent(){
     return `<section class="card"><div class="section-heading"><div><p class="eyebrow">함께 만드는 편집자</p><h2>지금 어떤 도움이 필요한가요?</h2></div><span class="pill gray">스킬 ${cfg.skills.length}개</span></div><div class="skill-grid">${cfg.skills.map((s,i)=>`<button class="skill-choice ${picked===s.id?'selected':''}" data-st="skill" data-skill="${s.id}" aria-pressed="${picked===s.id}"><span class="skill-icon">${['말','듣','글','편','책','보','검'][i]}</span><b>${E(s.name)}</b><small>${E(s.description)}</small></button>`).join('')}</div>
     <form data-st-form="run"><label for="source">작업할 자료</label><select id="source" name="source"><option value="">자료 없이 질문부터 시작</option>${customer.transcripts.map(t=>`<option value="t:${t.id}">녹취 · ${E(t.title)||'제목 없음'}</option>`).join('')}${customer.stories.length?'<option value="stories">저장된 이야기 전체</option>':''}</select><div class="row fill"><div><label for="mode">실행 방식</label><select id="mode" name="mode"><option value="local">기본 편집 · 외부 전송 없음</option><option value="ai" ${cfg.ai_enabled?'':'disabled'}>AI 맞춤 편집${cfg.ai_enabled?'':' · 연결 필요'}</option></select></div><div class="run-action"><button class="btn" type="submit" ${ws.expired?'disabled':''}>${E(skillName(picked))} 실행</button></div></div><p class="hint">기본 편집은 규칙과 문서의 질문을 사용합니다. AI 맞춤 편집은 선택한 자료만 서버를 통해 처리합니다.</p></form></section>
-    <div id="agent-result" aria-live="polite">${result?resultHTML(result):'<div class="studio-welcome"><span class="leaf-mark" aria-hidden="true">✳</span><h2>이야기를 기다리고 있어요</h2><p>스킬을 고르고 자료를 선택해 주세요.<br>결과를 검토한 뒤 정리본이나 이야기 초안으로 저장할 수 있어요.</p></div>'}</div>
+    <div id="agent-result" aria-live="polite">${result?resultHTML(result):'<div class="studio-welcome"><span class="leaf-mark" aria-hidden="true"></span><h2>이야기를 기다리고 있어요</h2><p>스킬을 고르고 자료를 선택해 주세요.<br>결과를 검토한 뒤 정리본이나 이야기 초안으로 저장할 수 있어요.</p></div>'}</div>
     <details class="card"><summary>최근 작업 ${ws.runs.length}건</summary>${ws.runs.map(r=>`<button type="button" class="run-history" data-st="history" data-id="${r.id}"><span>${E(skillName(r.skill))} <small>${r.mode==='ai'?'AI':'기본 편집'}</small></span><time>${new Date(r.created_at).toLocaleString('ko-KR')}</time></button>`).join('')||'<p class="hint">아직 실행한 작업이 없습니다.</p>'}</details>
     <details class="card"><summary>문서의 질문 은행</summary><p class="hint"><a href="${SOURCE}" target="_blank" rel="noopener">책 제작용 질문 리스트(안정환)</a>의 원문입니다.</p>${cfg.questions.map(q=>`<div class="question-source"><small>${E(q.topic)}</small><p>${E(q.text)}</p><p class="hint">이어 묻기 · ${E(q.followup)}</p></div>`).join('')}</details>`;
   }
@@ -113,14 +113,14 @@ const Studio = (() => {
     if(!stories.length)return `<section class="card">${head}<p class="hint">책 만들기에서 이야기를 담고 저장하면 점검 결과가 나옵니다.</p></section>`;
     const rows=stories.map(st=>{const src=customer.transcripts.find(t=>t.id===st.transcript_id)?.raw||'';return {st,src,f:engine.checkManuscript(st.body,src)};});
     const fix=rows.reduce((n,r)=>n+r.f.filter(x=>x.level==='고칠 것').length,0),look=rows.reduce((n,r)=>n+r.f.filter(x=>x.level!=='고칠 것').length,0);
-    const mark=l=>l==='고칠 것'?'✕ 고칠 것':'⚠ 확인할 것';
-    return `<section class="card"><div class="section-heading"><div>${head}</div><span class="pill ${fix?'warn':'gray'}">${fix?`✕ 고칠 것 ${fix}개`:'✓ 고칠 것 없음'}${look?` · ⚠ 확인할 것 ${look}개`:''}</span></div>
+    const mark=l=>l==='고칠 것'?'✕ 고칠 것':'! 확인할 것';
+    return `<section class="card"><div class="section-heading"><div>${head}</div><span class="pill ${fix?'warn':'gray'}">${fix?`✕ 고칠 것 ${fix}개`:'✓ 고칠 것 없음'}${look?` · ! 확인할 것 ${look}개`:''}</span></div>
     <p class="hint">문체 규칙(1인칭 합니다체, 따옴표 안은 말씀 그대로, 연도·배경·감정·교훈 보충 금지, 질문하는 사람의 말 빼기)을 자동으로 살핀 결과입니다. 점검 결과는 '확인해 볼 곳'을 알려 주는 안내일 뿐 저장이나 최종 확인 기록을 막지 않습니다. 자동 점검은 놓치는 것도, 잘못 짚는 것도 있으니 최종 판단은 사람이 원문과 대조해 합니다.</p>
-    ${rows.map(({st,src,f})=>{const n=f.filter(x=>x.level==='고칠 것').length,m=f.length-n;return `<details ${n?'open':''}><summary>${E(st.title)||'제목 없는 이야기'} — ${f.length?`${n?`✕ 고칠 것 ${n}개`:''}${n&&m?' · ':''}${m?`⚠ 확인할 것 ${m}개`:''}`:'✓ 지적 없음'} · ${src?'원문과 대조함':'원문 없음(대조 안 함)'}</summary><p class="hint">${src?'연결된 녹취 원문과 대조했습니다.':'이 이야기에는 연결된 녹취 원문이 없어 원문 대조(따옴표 안 말, 연도·숫자)는 하지 않았습니다. 보충 표현은 원문 없이 살핀 것이라 더 꼼꼼히 확인해 주세요.'}</p>${f.length?`<ul>${f.map(x=>`<li><strong>${mark(x.level)} · ${E(x.rule)}</strong><br>“${E(x.quote)}”<br><span class="hint">${E(x.hint)}</span></li>`).join('')}</ul>`:''}</details>`;}).join('')}</section>`;
+    ${rows.map(({st,src,f})=>{const n=f.filter(x=>x.level==='고칠 것').length,m=f.length-n;return `<details ${n?'open':''}><summary>${E(st.title)||'제목 없는 이야기'} — ${f.length?`${n?`✕ 고칠 것 ${n}개`:''}${n&&m?' · ':''}${m?`! 확인할 것 ${m}개`:''}`:'✓ 지적 없음'} · ${src?'원문과 대조함':'원문 없음(대조 안 함)'}</summary><p class="hint">${src?'연결된 녹취 원문과 대조했습니다.':'이 이야기에는 연결된 녹취 원문이 없어 원문 대조(따옴표 안 말, 연도·숫자)는 하지 않았습니다. 보충 표현은 원문 없이 살핀 것이라 더 꼼꼼히 확인해 주세요.'}</p>${f.length?`<ul>${f.map(x=>`<li><strong>${mark(x.level)} · ${E(x.rule)}</strong><br>“${E(x.quote)}”<br><span class="hint">${E(x.hint)}</span></li>`).join('')}</ul>`:''}</details>`;}).join('')}</section>`;
   }
   function review(){
     const b=ws.book||{}, current=ws.approval_current;
-    return `<p class="hint">책을 만든 뒤, 부모님께 읽어 드리고 확인받은 사실을 적어 두는 곳이에요. 책 내용이 바뀌면 다시 확인해야 해요.</p><p><span class="pill ${current?'':'warn'}">${current?'✓ 지금 원고 확인됨':'⚠ 아직 확인 전'}</span> ${button('원고 글만 내려받기 (.md)','download')}</p>
+    return `<p class="hint">책을 만든 뒤, 부모님께 읽어 드리고 확인받은 사실을 적어 두는 곳이에요. 책 내용이 바뀌면 다시 확인해야 해요.</p><p><span class="pill ${current?'':'warn'}">${current?'✓ 지금 원고 확인됨':'! 아직 확인 전'}</span> ${button('원고 글만 내려받기 (.md)','download')}</p>
     ${checklist()}
     <form class="card" data-st-form="approve"><h3>부모님 최종 확인 기록</h3><p class="hint">담당자가 실제 확인 사실을 기록합니다. 책 내용이나 공유 범위를 바꾸면 다시 확인해야 합니다.</p><label>최종 확인한 부모님 성함<input name="name" value="${E(b.review_name)}" required></label><label>확인 날짜·방법·수정 의견<textarea name="evidence" required>${E(b.review_evidence)}</textarea></label><button class="btn" type="submit">현재 원고 확인 기록</button>${b.approved_at?`<p class="hint">마지막 기록 ${new Date(b.approved_at).toLocaleString('ko-KR')}</p>`:''}</form>
     <form class="card" data-st-form="print-ready"><h3>인쇄 전 확인</h3>${[['names','인명·날짜·지명과 문장 오탈자 확인'],['rights','사진·인용·제3자 정보 사용 범위 확인'],['layout','PDF의 페이지·차례·잘림·빈 페이지 확인'],['scope','부모님의 최종 원고와 공유 범위 확인'],['delivery','권수·납기·배송·수정 범위 확인']].map(([k,v])=>`<label class="check-line"><input name="${k}" type="checkbox" ${b.print_checks?.[k]?'checked':''}>${v}</label>`).join('')}<p><button class="btn" type="submit" ${current?'':'disabled'}>인쇄 준비 완료로 기록</button></p>${b.print_requested_at&&current?'<p class="success-note">인쇄 준비 완료 · 인쇄소에 자동 발주되지는 않습니다.</p>':''}</form>`;
@@ -152,7 +152,7 @@ const Studio = (() => {
   async function make(btn){
     const r=ready();if(!r.ok)throw new Error(r.blocks[0][0]+' '+r.blocks[0][1].replace(/<[^>]+>/g,''));
     const form=readForm(),b=ws.book||{},ids=r.chs.flatMap(c=>c.stories.map(s=>s.id));
-    const say=t=>{btn.innerHTML=`<span aria-hidden="true">⏳</span> ${E(t)}`;};
+    const say=t=>{btn.innerHTML=`<span aria-hidden="true"></span> ${E(t)}`;};
     say('책을 엮는 중…');
     // 책에 담을 이야기(확정된 것, 장 순서)와 제목이 바뀌었으면 저장한다. 바뀌면 부모님 최종 확인은 다시 해야 한다.
     if(JSON.stringify(b.story_ids||[])!==JSON.stringify(ids)||(b.title||'')!==form.title||(b.subtitle||'')!==form.subtitle||(b.dedication||'')!==form.dedication){
@@ -184,7 +184,7 @@ const Studio = (() => {
   });
   async function action(el){
     const act=el.dataset.st;
-    if(act==='make'){if(el.disabled)return;busy=true;el.disabled=true;try{await make(el);}finally{busy=false;const b=document.querySelector('[data-st="make"]');if(b&&b===el){b.disabled=false;b.innerHTML='<span aria-hidden="true">📖</span> 책 만들기';}}return;}
+    if(act==='make'){if(el.disabled)return;busy=true;el.disabled=true;try{await make(el);}finally{busy=false;const b=document.querySelector('[data-st="make"]');if(b&&b===el){b.disabled=false;b.innerHTML='<span aria-hidden="true"></span> 책 만들기';}}return;}
     if(act==='open-consent'){const d=document.getElementById('bk-consent');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});}return;}
     if(act==='pdf'){if(!made?.frame)return;made.frame.contentWindow.focus();made.frame.contentWindow.print();return;}
     if(act==='skill'){picked=el.dataset.skill;rerender();return;}

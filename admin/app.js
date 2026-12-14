@@ -46,7 +46,7 @@ async function boot() {
 
 function renderAuth(setup) {
   let idle = false; try { idle = sessionStorage.getItem('moaon-idle') === '1'; sessionStorage.removeItem('moaon-idle'); } catch (e) {}
-  root.innerHTML = `<div class="login card"><div class="login-brand" aria-hidden="true">📖</div><h1>모아온 관리자</h1>${idle ? '<p class="box warn">30분 동안 쓰지 않아서 자동으로 나갔어요. 다시 들어와 주세요.</p>' : ''}
+  root.innerHTML = `<div class="login card"><div class="login-brand" aria-hidden="true"></div><h1>모아온 관리자</h1>${idle ? '<p class="box warn">30분 동안 쓰지 않아서 자동으로 나갔어요. 다시 들어와 주세요.</p>' : ''}
     <p class="sub">${setup ? '처음 실행이에요. 설정 코드로 관리자 계정을 만들어 주세요.' : '이메일과 비밀번호를 넣어 주세요.'}</p>
     <form data-form="${setup ? 'setup' : 'login'}">
       ${setup ? '<label for="sc">설정 코드</label><input id="sc" name="code" type="text" required autocomplete="off"><label for="sn">이름</label><input id="sn" name="name" type="text" required autocomplete="name">' : ''}
@@ -90,7 +90,7 @@ function route() {
   if (a in OLD_PAGE) { location.replace('#/' + OLD_PAGE[a]); return; }
   const go = guard(async () => {
     if (!a) return paint(await pageToday(), 'today');
-    if (a === 'customers') return paint(await pageCustomers(), 'customers');
+    if (a === 'customers') { paint(await pageCustomers(), 'customers'); if (seq === routeSeq) restoreCustomers(); return; }
     if (a === 'customer') return paint(await pageCustomer(+b, OLD_TAB[c] || c || 'progress'), 'customers');
     if (a === 'studio') return paint(await Studio.page(b), 'studio');
     if (a === 'settings') return paint(await pageSettings(b), 'settings');
@@ -105,7 +105,7 @@ let SUBNAV = null;  // 화면 함수가 정하는 왼쪽 하위 목록 { title, 
 const LOGO = `<svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#FBF3E8" stroke="#E2CDB6"/>
   <g fill="#B5653A"><rect x="16" y="13" width="2.6" height="7" rx="1.3"/><rect x="20.2" y="9.5" width="2.6" height="10.5" rx="1.3"/><rect x="24.4" y="11.5" width="2.6" height="8.5" rx="1.3"/><rect x="28.6" y="14" width="2.6" height="6" rx="1.3"/></g>
   <path d="M10 25c5-2 10-1.5 14 1.5 4-3 9-3.5 14-1.5v11c-5-2-10-1.5-14 1.5-4-3-9-3.5-14-1.5z" fill="#7A4A2E"/><path d="M24 26.5v11" stroke="#FBF3E8" stroke-width="1.4"/></svg>`;
-const MENU = [['today', '오늘 할 일', '#/', '✅'], ['customers', '고객', '#/customers', '👵'], ['studio', '책 만들기', '#/studio', '📖'], ['settings', '설정', '#/settings', '⚙️']];
+const MENU = [['today', '오늘 할 일', '#/', ''], ['customers', '고객', '#/customers', ''], ['studio', '책 만들기', '#/studio', ''], ['settings', '설정', '#/settings', '']];
 function view(html, active, focus) {
   const admin = isAdmin();
   // 같은 화면을 다시 그릴 때(버튼을 누른 뒤)는 보던 자리와 열어 둔 칸을 그대로 둔다
@@ -166,7 +166,7 @@ function labelTables() {
 const options = (list, cur, label) => list.map(v => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(label ? label(v) : v)}</option>`).join('');
 
 /* ---------- 상태 표시: 색 + 아이콘 + 글자 ---------- */
-const ICON = { done: '✓', now: '▶', wait: '⏳', warn: '!', todo: '○' };
+const ICON = { done: '✓', now: '▶', wait: '…', warn: '!', todo: '○' };
 const badge = (state, label) => `<span class="badge b-${state}"><i aria-hidden="true">${ICON[state]}</i>${esc(label)}</span>`;
 const pill = (t, cls) => `<span class="pill ${cls || ''}">${esc(t)}</span>`;
 /* DB 값은 그대로 두고 화면에서만 쉬운 말로 */
@@ -181,7 +181,7 @@ const mmss = sec => { sec = Math.max(0, Math.round(+sec || 0)); return `${Math.f
 const lengthText = sec => sec ? (sec >= 60 ? `${Math.floor(sec / 60)}분 ${sec % 60}초` : `${sec}초`) : '-';
 const SOURCES = ['자녀 녹음', '부모님 녹음', 'AI 전화', 'AI 대화(링크)'];
 const sourceOf = name => SOURCES.find(k => String(name || '').startsWith(k)) || '';
-const SRC_ICON = { '자녀 녹음': '🎙️', '부모님 녹음': '🎙️', 'AI 전화': '📞', 'AI 대화(링크)': '💬' };
+const SRC_ICON = { '자녀 녹음': '', '부모님 녹음': '', 'AI 전화': '', 'AI 대화(링크)': '' };
 const srcPill = src => src ? `<span class="pill src"><span aria-hidden="true">${SRC_ICON[src] || ''}</span> ${esc(src)}</span>` : '';
 const hasConsent = (c, item) => (c.consents || []).some(r => r.item === item && r.agreed);
 /* 화면 노출을 줄이려고 연락처 가운데 숫자를 가린다. 전체 번호는 '보기'를 눌러야 나온다. */
@@ -302,7 +302,7 @@ function recCard(r, where) {
   let act;
   if (k) {
     // 서버가 정한 큰 버튼 하나(action)와 작은 보조 버튼(alt_action)
-    const BTN = { to_book: ['rec-open', 'book', '📖'], transcribe: ['rec-open', 'write', '✍️'], retry: ['rec-retry', '', '🔁'] };
+    const BTN = { to_book: ['rec-open', 'book', ''], transcribe: ['rec-open', 'write', ''], retry: ['rec-retry', '', ''] };
     const button = (a, label, big) => { const [act, mode, icon] = BTN[a] || []; return act ? `<button class="btn ${big ? 'big' : 'small sub-btn'}" data-act="${act}" data-mode="${mode}" data-tid="${r.id}" data-cid="${r.customer_id}">${big ? `<span aria-hidden="true">${icon}</span>` : ''}${esc(label)}</button>` : ''; };
     const note = k.note ? `<p class="${st.kind === 'stuck' ? 'box warn' : 'note-line'}">${st.kind === 'stuck' ? '<b>!</b> ' : ''}${esc(k.note)}</p>` : '';
     if (st.kind === 'done') act = `<p class="done-line">${badge('done', '책에 들어갔어요')} <a href="#/studio/${r.customer_id}">책 만들기에서 보기</a></p>`;
@@ -314,8 +314,8 @@ function recCard(r, where) {
   else if (st.kind === 'wait') act = `<p class="wait-line">${badge('wait', '기다리는 중')} AI가 자동으로 하고 있어요. 보통 2~5분 걸려요. 누를 것은 없어요.</p>`;
   else if (st.kind === 'stuck') act = `<p class="box warn"><b>!</b> ${esc(whyStuck(r))}</p>` + (r.pending
     ? `<button class="btn big" data-act="ai-fetch" data-cid="${r.customer_id}" data-sid="${esc(r.pending)}">녹음 다시 가져오기</button>`
-    : `<button class="btn big" data-act="rec-open" data-mode="write" data-tid="${r.id}"><span aria-hidden="true">✍️</span>받아 적기</button>`);
-  else act = `<button class="btn big" data-act="rec-open" data-mode="book" data-tid="${r.id}"><span aria-hidden="true">📖</span>확인하고 책에 넣기</button>`;
+    : `<button class="btn big" data-act="rec-open" data-mode="write" data-tid="${r.id}"><span aria-hidden="true"></span>받아 적기</button>`);
+  else act = `<button class="btn big" data-act="rec-open" data-mode="book" data-tid="${r.id}"><span aria-hidden="true"></span>확인하고 책에 넣기</button>`;
   const who = where === 'today' ? `<a href="#/customer/${r.customer_id}"><b>${esc(r.parent_name) || '(성함 미입력)'}</b></a> · ` : '';
   return `<section class="card rec k-${st.kind}" id="rec-${r.id}"><div class="rec-head"><h3>${who}${esc(r.title || '(제목 없음)')}</h3>
       <span class="rec-meta">${srcPill(src)} <span class="muted">${esc((r.created || '').slice(0, 16))}</span></span></div>
@@ -325,7 +325,7 @@ function recCard(r, where) {
 }
 /* '확인하고 책에 넣기' / '받아 적기'를 누르면 카드 안에 펼쳐지는 칸 */
 function recPanel(r, mode) {
-  const audio = r.has_audio ? `<p class="lead">🎧 녹음을 들으면서 ${mode === 'write' ? '말씀을 그대로 적어' : '글을 읽어'} 보세요.</p><audio controls preload="metadata" data-audio-path="${esc(r.audio_path)}"></audio>` : '';
+  const audio = r.has_audio ? `<p class="lead">녹음을 들으면서 ${mode === 'write' ? '말씀을 그대로 적어' : '글을 읽어'} 보세요.</p><audio controls preload="metadata" data-audio-path="${esc(r.audio_path)}"></audio>` : '';
   if (mode === 'write') return `${audio}<label for="rw_${r.id}">들은 말씀을 그대로 적어 주세요</label><textarea id="rw_${r.id}" class="prose tall" data-raw-text>${esc(r.raw || '')}</textarea>
     <p class="row"><button class="btn big" data-act="raw-save" data-tid="${r.id}">저장하기</button>${r.has_audio ? `<button class="btn sub-btn" data-act="${r.card ? 'rec-retry' : 'loop-stt'}" data-cid="${r.customer_id}" data-tid="${r.id}">자동으로 다시 해 보기</button>` : ''}<button class="btn sub-btn" data-act="rec-close">닫기</button></p>`;
   const isAI = sourceOf(r.audio_name).startsWith('AI');
@@ -334,7 +334,7 @@ function recPanel(r, mode) {
       <div><label for="bk_${r.id}">책에 들어갈 글 <span class="muted">(고쳐도 돼요)</span></label><textarea id="bk_${r.id}" class="prose tall" data-book-text>${esc(text)}</textarea></div></div>
     <label for="bt_${r.id}">이야기 제목</label><input id="bt_${r.id}" type="text" maxlength="200" data-book-title value="${esc(r.title || '')}">
     ${r.draft_ai ? '<p class="box info">AI가 다듬은 초안이에요. 원문과 다른 사실이 들어가지 않았는지 꼭 읽어 주세요.</p>' : r.draft ? '' : '<p class="muted">다듬은 글이 없어서 받아 적은 글 그대로예요.</p>'}
-    <p class="row"><button class="btn big" data-act="to-book" data-tid="${r.id}"><span aria-hidden="true">📖</span>책에 넣기</button><button class="btn sub-btn" data-act="rec-close">닫기</button></p>`;
+    <p class="row"><button class="btn big" data-act="to-book" data-tid="${r.id}"><span aria-hidden="true"></span>책에 넣기</button><button class="btn sub-btn" data-act="rec-close">닫기</button></p>`;
 }
 /* 고객 화면 녹음 카드의 '자세히': 원문 고치기, 음성 올리기, 다듬은 글 버전, 다시 시도, 지우기 */
 function marksList(t, isAI) {
@@ -388,11 +388,11 @@ function proposalCards(list) {
           ${p.reason ? `<p class="reason"><b>왜 이 질문?</b> ${esc(p.reason)}</p>` : ''}
           <span class="muted">${p.stage ? stagePill(p.stage) + ' ' : ''}고친 뒤 승인하면 고친 문장으로 저장돼요</span></div>
         <div class="prop-act">${admin ? `<button class="btn small" data-act="prop-ok" data-id="${p.id}">승인</button>` : ''}<button class="btn small sub-btn" data-act="plan-status" data-id="${p.id}" data-status="건너뜀">빼기</button></div></li>`).join('')}</ol>
-      ${admin ? `<button class="btn big" data-act="prop-all"><span aria-hidden="true">✅</span>${g.length > 1 ? `${g.length}개 모두 승인` : '승인하기'}</button>`
+      ${admin ? `<button class="btn big" data-act="prop-all"><span aria-hidden="true"></span>${g.length > 1 ? `${g.length}개 모두 승인` : '승인하기'}</button>`
         : `<p class="box info">승인은 관리자만 할 수 있어요. 관리자에게 승인을 부탁해 주세요.</p>`}</section>`;
   }).join('');
 }
-const SECTION = (icon, title, n, body, id) => `<section class="today-sec"${id ? ` id="${id}"` : ''}><h2><span aria-hidden="true">${icon}</span> ${title} <span class="count">${n}</span></h2>${body}</section>`;
+const SECTION = (icon, title, n, body, id) => `<section class="today-sec"${id ? ` id="${id}"` : ''}><h2>${title} <span class="count">${n}</span></h2>${body}</section>`;
 const usd = v => '$' + (Number(v) || 0).toFixed(2);
 async function pageToday() {
   const admin = isAdmin();
@@ -411,23 +411,23 @@ async function pageToday() {
   const head = `<header class="page-head"><h1>오늘 할 일</h1><p class="sub">${esc(META.today)} · ${admin ? '모든 고객' : '내가 맡은 고객'} ${list.length}명 · ${total ? `할 일 <b>${total}개</b>` : '할 일 없음'}</p></header>
     ${pct >= 80 ? `<p class="box warn"><b>! AI 비용이 이번 달 상한의 ${Math.round(pct)}%예요</b> (추정 ${usd(usage.spend)} / 상한 ${usd(usage.cap)}). ${pct >= 100 ? '상한에 닿아 AI 자동 처리가 멈췄어요.' : '상한에 닿으면 AI 자동 처리가 멈춰요.'} <a href="#/settings/ai">비용 보기</a></p>` : ''}
     ${running ? `<p class="box info">${badge('wait', '자동 처리 중')} AI가 녹음 ${running}개를 글로 옮기고 다듬는 중이에요. 끝나면 아래에 나타나요.</p>` : ''}`;
-  if (!total) return `${head}<div class="all-done"><div aria-hidden="true">🎉</div><h2>오늘 할 일 끝!</h2><p>새 녹음이 오거나 AI가 질문을 제안하면 여기에 나타나요.</p><a class="btn sub-btn" href="#/customers">고객 보기</a></div>`;
+  if (!total) return `${head}<div class="all-done"><div aria-hidden="true"></div><h2>오늘 할 일 끝!</h2><p>새 녹음이 오거나 AI가 질문을 제안하면 여기에 나타나요.</p><a class="btn sub-btn" href="#/customers">고객 보기</a></div>`;
   const sendCards = send.map(c => { const n = c.plans.filter(p => p.status === '승인').length;
     return `<section class="card task"><div class="rec-head"><h3><a href="#/customer/${c.id}"><b>${esc(c.parent_name) || '(성함 미입력)'}</b></a> <span class="code">${esc(c.code)}</span></h3>${badge('now', `보낼 질문 ${n}개`)}</div>
-      <p>승인된 질문을 가족에게 보내 주세요. 문안을 복사해서 카카오톡이나 문자로 보내면 돼요.</p><a class="btn big" href="#/customer/${c.id}/questions#send"><span aria-hidden="true">📮</span>질문 보내기</a></section>`; }).join('');
+      <p>승인된 질문을 가족에게 보내 주세요. 문안을 복사해서 카카오톡이나 문자로 보내면 돼요.</p><a class="btn big" href="#/customer/${c.id}/questions#send"><span aria-hidden="true"></span>질문 보내기</a></section>`; }).join('');
   const carefulCards = careful.map(s => `<section class="card task careful"><div class="rec-head"><h3>${whoLine(s)} · AI 대화 중 걱정되는 말</h3>${badge('warn', '주의 · 확인 필요')}</div>
       <p class="note">${esc(s.safety_note)}</p><p class="muted">${esc((s.created || '').slice(0, 16))} AI 대화에서 남긴 메모예요. 보호자께 안부 확인을 권해 주세요.</p>
       <a class="btn big" href="#/customer/${s.customer_id}/questions#ai">대화 기록 보기</a></section>`).join('');
   const soonCards = soon.map(c => { const d = daysLeft(c.delete_after);
     return `<section class="card task"><div class="rec-head"><h3><a href="#/customer/${c.id}"><b>${esc(c.parent_name) || '(성함 미입력)'}</b></a> <span class="code">${esc(c.code)}</span></h3>${badge('warn', d < 0 ? `${-d}일 지남` : `${d}일 남음`)}</div>
-      <p>보관 기한(${esc(c.delete_after)})이 ${d < 0 ? '지났어요. 파기해 주세요.' : '다가와요. 파기하거나 기한을 늘려 주세요.'}</p><a class="btn big" href="#/customer/${c.id}/manage"><span aria-hidden="true">🗑</span>파기 화면으로</a></section>`; }).join('');
+      <p>보관 기한(${esc(c.delete_after)})이 ${d < 0 ? '지났어요. 파기해 주세요.' : '다가와요. 파기하거나 기한을 늘려 주세요.'}</p><a class="btn big" href="#/customer/${c.id}/manage"><span aria-hidden="true"></span>파기 화면으로</a></section>`; }).join('');
   return `${head}
-    ${check.length ? SECTION('🎧', '확인하고 책에 넣을 녹음', check.length, `<p class="sec-help">녹음을 듣고 글을 읽은 뒤 '책에 넣기'를 누르면 책 만들기에 바로 들어가요.</p>${check.map(r => recCard(r, 'today')).join('')}`) : ''}
-    ${P.length ? SECTION('✋', '승인할 질문', P.length, proposalCards(P)) : ''}
-    ${send.length ? SECTION('📮', '보낼 질문', send.length, sendCards) : ''}
-    ${stuck.length ? SECTION('⚠️', '막힌 녹음', stuck.length, stuck.map(r => recCard(r, 'today')).join('')) : ''}
-    ${careful.length ? SECTION('💬', '주의 표시', careful.length, carefulCards) : ''}
-    ${soon.length ? SECTION('🗑', '보관 기한이 다가온 고객', soon.length, soonCards) : ''}`;
+    ${check.length ? SECTION('', '확인하고 책에 넣을 녹음', check.length, `<p class="sec-help">녹음을 듣고 글을 읽은 뒤 '책에 넣기'를 누르면 책 만들기에 바로 들어가요.</p>${check.map(r => recCard(r, 'today')).join('')}`) : ''}
+    ${P.length ? SECTION('', '승인할 질문', P.length, proposalCards(P)) : ''}
+    ${send.length ? SECTION('', '보낼 질문', send.length, sendCards) : ''}
+    ${stuck.length ? SECTION('!', '막힌 녹음', stuck.length, stuck.map(r => recCard(r, 'today')).join('')) : ''}
+    ${careful.length ? SECTION('', '주의 표시', careful.length, carefulCards) : ''}
+    ${soon.length ? SECTION('', '보관 기한이 다가온 고객', soon.length, soonCards) : ''}`;
 }
 
 /* ---------- 고객 목록 ---------- */
@@ -449,9 +449,10 @@ async function pageCustomers() {
     <div class="filters card"><div><label for="fq">찾기</label><input id="fq" type="search" data-filter placeholder="이름, 번호, 고향"></div>
       <div><label for="fd">보기</label><select id="fd" data-filter><option value="">모두</option><option value="now">내가 할 일이 있는 고객</option><option value="soon">보관 기한 확인</option></select></div>
       <div><label for="fs">진행 상태</label><select id="fs" data-filter><option value="">모두</option>${options(META.customerStatus)}</select></div>
+      <div><label for="fsort">정렬</label><select id="fsort" data-filter><option value="">할 일이 있는 고객 먼저</option><option value="name">부모님 성함 가나다순</option><option value="due">보관 기한 가까운 순</option></select></div>
       ${isAdmin() ? `<div><label for="fo">담당자</label><select id="fo" data-filter><option value="">모두</option>${TEAM.map(u => `<option value="${u.id}">${esc(u.name)}</option>`).join('')}</select></div>` : ''}</div>
     <p class="muted" id="fcount" aria-live="polite"></p>
-    ${list.length ? `<ul class="cust-list" id="clist">${list.map(customerItem).join('')}</ul>` : '<p class="empty">아직 고객이 없어요. 위에서 등록해 주세요.</p>'}`;
+    ${list.length ? `<ul class="cust-list" id="clist">${list.map((c, i) => customerItem(c).replace('<li class="cust"', `<li class="cust" data-i="${i}" data-name="${esc(c.parent_name || '')}" data-due="${daysLeft(c.delete_after) ?? 99999}"`)).join('')}</ul>` : '<p class="empty">아직 고객이 없어요. 위에서 등록해 주세요.</p>'}`;
 }
 function customerFields(c) {
   const f = (name, label, type, hint, extra) => `<div><label for="c_${name}">${label}</label><input id="c_${name}" name="${name}" type="${type || 'text'}" value="${esc(c[name])}"${extra || ''}>${hint ? `<small class="hint">${hint}</small>` : ''}</div>`;
@@ -466,7 +467,7 @@ function customerFields(c) {
 }
 
 /* ---------- 고객 한 명: 맨 위 5칸 막대 + 탭 4개 ---------- */
-const TABS = [['progress', '진행', '🎙️'], ['questions', '질문', '❓'], ['info', '정보·동의', '✍️'], ['manage', '내려받기·파기', '🗂️']];
+const TABS = [['progress', '진행', ''], ['questions', '질문', ''], ['info', '정보·동의', ''], ['manage', '내려받기·파기', '']];
 async function pageCustomer(id, tab) {
   if (!TABS.some(([k]) => k === tab)) tab = 'progress';
   CUR = await api('GET', '/customers/' + id);
@@ -484,7 +485,7 @@ async function pageCustomer(id, tab) {
   return `<nav class="crumb" aria-label="위치"><a href="#/customers">고객</a> <span aria-hidden="true">›</span> ${esc(c.parent_name || c.code)}</nav>
     <header class="page-head cust-head"><div><h1>${esc(c.parent_name) || '(성함 미입력)'} <span class="code">${esc(c.code)}</span></h1>
       <p class="sub">보호자 ${esc(c.guardian_name) || '-'} · 담당 ${esc(c.owner_name) || '<b class="warn-text">미배정</b>'} · ${pill(c.status)}</p></div>
-      <a class="btn sub-btn" href="#/studio/${id}"><span aria-hidden="true">📖</span>이 고객 책 만들기</a></header>
+      <a class="btn sub-btn" href="#/studio/${id}"><span aria-hidden="true"></span>이 고객 책 만들기</a></header>
     ${bar5(c)}${warn}
     <h2 class="tab-title">${esc((TABS.find(x => x[0] === tab) || [])[1])}</h2>${body}`;
 }
@@ -501,12 +502,12 @@ function custRecs(c) {
 function nowCard(c, recs) {
   const check = recs.filter(r => recState(r).kind === 'check'), stuck = recs.filter(r => recState(r).kind === 'stuck');
   let title, text, btn;
-  if (check.length) [title, text, btn] = [`녹음 ${check.length}개를 확인하고 책에 넣어 주세요`, '녹음을 들으며 글을 읽고 \'책에 넣기\'를 누르면 끝이에요.', `<button class="btn big" data-act="jump" data-target="rec-${check[0].id}"><span aria-hidden="true">🎧</span>첫 녹음으로</button>`];
-  else if (stuck.length) [title, text, btn] = [`막힌 녹음이 ${stuck.length}개 있어요`, '자동으로 글로 옮기지 못했어요. 녹음을 듣고 받아 적어 주세요.', `<button class="btn big" data-act="jump" data-target="rec-${stuck[0].id}"><span aria-hidden="true">✍️</span>막힌 녹음으로</button>`];
+  if (check.length) [title, text, btn] = [`녹음 ${check.length}개를 확인하고 책에 넣어 주세요`, '녹음을 들으며 글을 읽고 \'책에 넣기\'를 누르면 끝이에요.', `<button class="btn big" data-act="jump" data-target="rec-${check[0].id}"><span aria-hidden="true"></span>첫 녹음으로</button>`];
+  else if (stuck.length) [title, text, btn] = [`막힌 녹음이 ${stuck.length}개 있어요`, '자동으로 글로 옮기지 못했어요. 녹음을 듣고 받아 적어 주세요.', `<button class="btn big" data-act="jump" data-target="rec-${stuck[0].id}"><span aria-hidden="true"></span>막힌 녹음으로</button>`];
   else {
     const n = nextOf(c);
     title = n.text; text = '';
-    btn = `<a class="btn big" href="${n.href}">${n.href.startsWith('#/studio') ? '<span aria-hidden="true">📖</span>책 만들기로' : '<span aria-hidden="true">👉</span>하러 가기'}</a>`;
+    btn = `<a class="btn big" href="${n.href}">${n.href.startsWith('#/studio') ? '<span aria-hidden="true"></span>책 만들기로' : '<span aria-hidden="true"></span>하러 가기'}</a>`;
   }
   return `<section class="now-card"><p class="eyebrow">지금 할 일</p><h2>${esc(title)}</h2>${text ? `<p>${esc(text)}</p>` : ''}${btn}</section>`;
 }
@@ -516,7 +517,7 @@ function tabProgress(c) {
   const sorted = recs.slice().sort((a, b) => (order[recState(a).kind] - order[recState(b).kind]) || (b.id - a.id));
   const planOpts = c.plans.map(p => `<option value="${p.id}">${esc(p.text.slice(0, 40))}</option>`).join('');
   return `${nowCard(c, recs)}
-    <h2 class="sec">🎙️ 받은 녹음 <span class="count">${recs.length}</span></h2>
+    <h2 class="sec">받은 녹음 <span class="count">${recs.length}</span></h2>
     ${recs.length ? sorted.map(r => recCard(r, 'customer')).join('') : `<p class="empty">아직 받은 녹음이 없어요. <a href="#/customer/${c.id}/questions#send">질문 탭</a>에서 녹음 링크를 보내 주세요.</p>`}
     <details class="card"><summary>＋ 녹음 직접 추가 <span class="muted">(전화로 받은 녹음 파일 등)</span></summary><form data-form="tr-new" data-id="${c.id}">
       <div class="row fill"><div><label for="trn_t">제목</label><input id="trn_t" name="title" type="text" maxlength="200"></div>
@@ -540,7 +541,7 @@ function storiesSection(c) {
     <label for="stn_${s.id || 'n'}">가릴 내용 메모 <span class="muted">(건강, 다른 사람 실명 등)</span></label><textarea id="stn_${s.id || 'n'}" name="sensitive_note">${esc(s.sensitive_note)}</textarea>
     <p class="row"><button class="btn" type="submit">${isNew ? '추가하기' : '저장하기'}</button>${isNew ? '' : `<button class="btn danger small" type="button" data-act="story-del" data-id="${s.id}">이 이야기 지우기</button>`}</p></form>`;
   const qrCount = s => (c.clips || []).filter(cl => cl.story_id === s.id && !cl.revoked_at).length;
-  return `<h2 class="sec">📖 책에 들어갈 이야기 <span class="count">${c.stories.length}</span></h2>
+  return `<h2 class="sec">책에 들어갈 이야기 <span class="count">${c.stories.length}</span></h2>
     <p class="sec-help">녹음 카드에서 '책에 넣기'를 누르면 여기에 생겨요. 인생 단계 순서대로 책의 장이 돼요.</p>
     ${st.length ? st.map(s => `<details class="card story" id="story-${s.id}"><summary><span class="story-title"><b>${esc(s.title || '(제목 없음)')}</b> ${stagePill(s.stage)}</span>
         <span>${badge(STORY_STATE[s.status] || 'todo', STORY_LABEL[s.status] || s.status)}${s.sensitive_note ? ' ' + badge('warn', '가릴 내용 있음') : ''}${qrCount(s) ? ' ' + pill('QR ' + qrCount(s), 'src') : ''}</span></summary>
@@ -570,7 +571,7 @@ function clipTile(c, cl) {
 function clipsCard(c) {
   if (!c.clips) return '';
   const clips = c.clips, live = clips.filter(cl => !cl.revoked_at);
-  return `<h2 class="sec" id="qr">🔳 책에 넣을 QR 음성 <span class="count">${live.length}</span></h2>
+  return `<h2 class="sec" id="qr">책에 넣을 QR 음성 <span class="count">${live.length}</span></h2>
     <p class="sec-help">이야기마다 부모님 목소리 한 토막을 잘라 QR로 책에 넣어요. QR을 찍으면 <b>잘라 둔 그 토막만</b> 들려요. 위 이야기를 열고 'QR 음성 만들기'에서 만드세요.</p>
     <p class="box warn"><b>!</b> 보관 기한이 지나면 QR이 재생되지 않아요. 책에 남는 음성을 얼마나 보관할지 정해지기 전이니, 인쇄 전에 꼭 확인해 주세요.</p>
     ${live.length ? `<p class="row"><button class="btn sub-btn" data-act="clip-sheet">QR 모아서 인쇄하기</button></p>` : ''}
@@ -646,17 +647,17 @@ function tabQuestions(c) {
       ${p.reason ? `<p class="reason"><b>왜 이 질문?</b> ${esc(p.reason)}</p>` : ''}</div><div class="q-act">${act.join('')}</div></li>`;
   };
   const approveAll = drafts.length ? (admin
-    ? `<button class="btn big" data-act="plans-approve-all"><span aria-hidden="true">✅</span>승인 전 질문 ${drafts.length}개 모두 승인</button>`
+    ? `<button class="btn big" data-act="plans-approve-all"><span aria-hidden="true"></span>승인 전 질문 ${drafts.length}개 모두 승인</button>`
     : `<p class="box info">승인 전 질문 ${drafts.length}개가 관리자 승인을 기다려요. 관리자에게 부탁해 주세요.</p>`) : '';
-  return `<h2 class="sec">❓ 질문 목록 <span class="count">${plans.length}</span></h2>
+  return `<h2 class="sec">질문 목록 <span class="count">${plans.length}</span></h2>
     <p class="sec-help">살아온 순서대로 놓여 있어요. 녹음 링크에서도 이 순서로 하루 5개까지 나와요. <b>승인된 질문만</b> 가족에게 보여요.</p>
     ${approveAll}
     ${plans.length ? `<ul class="q-list">${plans.map(item).join('')}</ul>` : '<p class="empty">아직 담은 질문이 없어요. 아래 \'질문 더 담기\'에서 담아 주세요.</p>'}
     ${sendCard(c)}
-    <h2 class="sec">🎙️ 녹음 받는 방법</h2>
-    <details class="card" id="sec-links"${c.links && c.links.some(l => !l.revoked_at) ? '' : ' open'}><summary>🔗 녹음 링크 <span class="muted">(가족이 휴대폰으로 녹음)</span></summary>${recordLinkCard(c)}</details>
-    <details class="card" id="ai"><summary>💬 AI 대화 · AI 전화 <span class="muted">(AI가 대신 여쭤봐요)</span></summary>${aiCard(c)}</details>
-    ${c.memory ? `<details class="card" id="memory"><summary>🧠 지난 이야기 요약 <span class="muted">(AI 이어 듣기)</span>${c.memory.draft ? ' ' + badge('now', '확인할 초안 있음') : ''}</summary>${memoryCard(c)}</details>` : ''}
+    <h2 class="sec">녹음 받는 방법</h2>
+    <details class="card" id="sec-links"${c.links && c.links.some(l => !l.revoked_at) ? '' : ' open'}><summary>녹음 링크 <span class="muted">(가족이 휴대폰으로 녹음)</span></summary>${recordLinkCard(c)}</details>
+    <details class="card" id="ai"><summary>AI 대화 · AI 전화 <span class="muted">(AI가 대신 여쭤봐요)</span></summary>${aiCard(c)}</details>
+    ${c.memory ? `<details class="card" id="memory"><summary>지난 이야기 요약 <span class="muted">(AI 이어 듣기)</span>${c.memory.draft ? ' ' + badge('now', '확인할 초안 있음') : ''}</summary>${memoryCard(c)}</details>` : ''}
     <h2 class="sec">＋ 질문 더 담기</h2>
     ${lifeCard(c)}${planAddCard(c)}
     <dialog id="list-dialog" aria-labelledby="list-dialog-title"></dialog><dialog id="ai-dialog" aria-labelledby="ai-dialog-title"></dialog>`;
@@ -665,7 +666,7 @@ function planAddCard(c) {
   const used = new Set(c.plans.map(p => p.question_id).filter(Boolean));
   const avail = QUESTIONS.filter(q => q.active && !used.has(q.id));
   const nextWeek = c.plans.reduce((m, p) => Math.max(m, p.week), 0) + 1;
-  return `<details class="card"><summary>✍️ 질문 하나 직접 넣기</summary><form data-form="plan-add" data-id="${c.id}">
+  return `<details class="card"><summary>질문 하나 직접 넣기</summary><form data-form="plan-add" data-id="${c.id}">
     <label for="p_q">질문 은행에서 고르기</label><select id="p_q" name="question_id"><option value="">직접 쓰기</option>${avail.map(q => `<option value="${q.id}">${esc(q.topic ? '[' + q.topic + '] ' : '')}${esc(q.text)}</option>`).join('')}</select>
     <label for="p_t">질문 문장 <span class="muted">(고르면 채워져요. 고쳐도 돼요)</span></label><input id="p_t" name="text" type="text" maxlength="500">
     <input type="hidden" name="week" value="${nextWeek}">
@@ -673,7 +674,7 @@ function planAddCard(c) {
 }
 function lifeCard(c) {
   const used = new Set(c.plans.map(p => p.question_id).filter(Boolean));
-  const head = `<details class="card" id="life"><summary>📚 살아온 순서대로 질문 담기</summary>`;
+  const head = `<details class="card" id="life"><summary>살아온 순서대로 질문 담기</summary>`;
   if (!hasStages() || !QUESTIONS.some(q => q.stage)) return `${head}<p class="muted">질문 은행에 인생 단계가 아직 없어요.</p></details>`;
   const byStage = Object.keys(STAGES).map(Number).map(n => ({ n, all: QUESTIONS.filter(q => q.stage === n && q.active), left: QUESTIONS.filter(q => q.stage === n && q.active && !used.has(q.id)) }));
   const left = byStage.reduce((x, g) => x + g.left.length, 0);
@@ -709,7 +710,7 @@ function linkText(aud, url, active) {
 }
 function sendCard(c) {
   const ready = c.plans.filter(p => p.status === '승인').sort(lifeOrder);
-  const head = `<h2 class="sec" id="send">📮 질문 보내기 <span class="count">${ready.length}</span></h2>`;
+  const head = `<h2 class="sec" id="send">질문 보내기 <span class="count">${ready.length}</span></h2>`;
   if (!ready.length) return `${head}<p class="empty">보낼 질문이 없어요. 위에서 질문을 승인하면 여기서 보낼 수 있어요.</p>`;
   if (!c.tpl || c.links === null) return `${head}<p class="box warn">문안이나 링크 정보를 불러오지 못했어요. 새로고침해 주세요.</p>`;
   const now = new Date().toISOString();
@@ -725,7 +726,7 @@ function sendCard(c) {
       <fieldset class="picks"><legend>받는 사람</legend>${who('child', '보호자(자녀)', c.guardian_name, c.guardian_contact)}${who('parent', '부모님', c.parent_name, c.parent_phone)}</fieldset>
       <div class="link-line" data-link-line></div></div>
     <div><label for="msg_${c.id}">보낼 문안 <span class="muted">(고쳐도 돼요)</span></label><textarea id="msg_${c.id}" class="msg-edit" data-msg rows="11"></textarea>
-      <p class="row"><button class="btn" data-act="q-copy"><span aria-hidden="true">📋</span>문안 복사</button><button class="btn big" data-act="q-sent"><span aria-hidden="true">✅</span>보냈어요</button></p></div></div></section>`;
+      <p class="row"><button class="btn" data-act="q-copy"><span aria-hidden="true"></span>문안 복사</button><button class="btn big" data-act="q-sent"><span aria-hidden="true"></span>보냈어요</button></p></div></div></section>`;
 }
 function paintSend(card) {
   const st = QUEUE[card.dataset.cid]; if (!st || !$('[data-msg]', card)) return;
@@ -757,8 +758,8 @@ function recordLinkCard(c) {
     ${consent ? '' : `<p class="box warn"><b>!</b> '정보·동의' 탭에서 <b>음성 녹음과 보관</b> 동의를 먼저 체크해야 링크로 녹음을 보낼 수 있어요.</p>`}
     <p>지금 녹음할 수 있는 질문 <b>${ready}개</b></p>
     <div class="choice-grid">
-      <div class="choice"><h4>👧 자녀용 링크</h4><p>보호자(자녀)가 부모님 곁에서 질문을 읽어 드리고, 대답을 녹음해요.</p><button class="btn" data-act="link-new" data-id="${c.id}" data-aud="child">자녀용 링크 만들기</button></div>
-      <div class="choice"><h4>👵 부모님용 링크</h4><p>부모님이 직접 링크를 열어 큰 글자로 질문을 보고 녹음해요. AI 대화도 이 링크에서 해요.</p><button class="btn" data-act="link-new" data-id="${c.id}" data-aud="parent">부모님용 링크 만들기</button></div>
+      <div class="choice"><h4>자녀용 링크</h4><p>보호자(자녀)가 부모님 곁에서 질문을 읽어 드리고, 대답을 녹음해요.</p><button class="btn" data-act="link-new" data-id="${c.id}" data-aud="child">자녀용 링크 만들기</button></div>
+      <div class="choice"><h4>부모님용 링크</h4><p>부모님이 직접 링크를 열어 큰 글자로 질문을 보고 녹음해요. AI 대화도 이 링크에서 해요.</p><button class="btn" data-act="link-new" data-id="${c.id}" data-aud="parent">부모님용 링크 만들기</button></div>
     </div>
     <div class="new-link" aria-live="polite"></div>
     <p class="muted">링크는 90일 동안 쓸 수 있고, 주소는 만든 순간에만 보여요. 잃어버리면 새로 만들고 이전 링크는 멈춰 주세요.</p>
@@ -778,7 +779,7 @@ function aiSessionRows(sessions) {
       : s.transcript_id ? `<a href="#/customer/${s.customer_id}">녹음 보기</a>` : `<span class="muted">${s.channel === 'phone' ? '통화' : '대화'}가 끝나면 녹음이 들어와요</span>`;
     const fetchBtn = s.audio_pending ? `<span class="sub-line">녹음 파일을 아직 받지 못했어요</span><button class="btn small sub-btn" data-act="ai-fetch" data-cid="${s.customer_id}" data-sid="${esc(s.id)}">녹음 다시 가져오기</button>` : '';
     const safety = s.safety_note ? `<div class="safety">${badge('warn', '주의 · 확인 필요')}<p>${esc(s.safety_note)}</p></div>` : '';
-    return `<tr><td>${s.channel === 'phone' ? '📞 AI 전화' : '💬 AI 대화'}<span class="sub-line">질문 ${(s.plan_ids || []).length}개</span></td><td class="num">${esc((s.created || '').slice(0, 16))}</td>
+    return `<tr><td>${s.channel === 'phone' ? 'AI 전화' : 'AI 대화'}<span class="sub-line">질문 ${(s.plan_ids || []).length}개</span></td><td class="num">${esc((s.created || '').slice(0, 16))}</td>
       <td class="num">${lengthText(s.duration_secs)}</td><td>${aiBadge(s.status)}</td><td>${safety}${result}${fetchBtn}</td></tr>`;
   }).join('');
 }
@@ -814,7 +815,7 @@ function aiCard(c) {
   else {
     const phoneOk = /^(\+[1-9][0-9]{7,14}|0[0-9]{8,10})$/.test(String(c.parent_phone || '').replace(/[^0-9+]/g, ''));
     const canCall = consentOk && phoneOk && plans.length && keepOk;
-    phone = `<details class="sub-box"><summary>📞 AI 전화 걸기</summary>
+    phone = `<details class="sub-box"><summary>AI 전화 걸기</summary>
       <ul class="checklist">${checkItem(phoneOk, `부모님 휴대폰 ${phoneOk ? maskedPhone(c.parent_phone) : ''}`, `<a href="#/customer/${c.id}/info">'정보·동의' 탭에서 ${c.parent_phone ? '번호 확인하기' : '넣기'}</a>`)}</ul>
       ${plans.length ? `<form data-form="ai-call" data-id="${c.id}"><fieldset class="picks"><legend>여쭐 질문 <span class="muted">(3개까지)</span></legend>
         ${plans.map((p, i) => `<label class="check-line"><input type="checkbox" name="plan" value="${p.id}" data-ai-pick${i < 3 ? ' checked' : ''}><span>${esc(p.text)}</span></label>`).join('')}</fieldset>
@@ -856,16 +857,16 @@ function tabInfo(c) {
       <input type="date" name="date_${i}" value="${esc(r.agreed_on)}" aria-label="${esc(item)} 동의한 날"></label>`;
   }).join('');
   const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-  return `<section class="card"><h2 class="card-title">👤 한눈에</h2><dl class="summary">
+  return `<section class="card"><h2 class="card-title">한눈에</h2><dl class="summary">
       ${row('부모님', (esc(c.parent_name) || '<span class="warn-text">미입력</span>') + ` <span class="muted">${esc(personMeta(c.parent_gender, c.parent_birthday, c.parent_birth))}</span>`)}${row('부모님 휴대폰', maskedPhone(c.parent_phone))}
       ${row('보호자', (esc(c.guardian_name) || '-') + ` <span class="muted">${esc(personMeta(c.guardian_gender, c.guardian_birthday))}</span>`)}${row('보호자 휴대폰', maskedPhone(c.guardian_contact))}
       ${row('고향', esc(c.hometown) || '-')}${row('담당자', esc(c.owner_name) || '<span class="warn-text">미배정</span>')}
       ${row('보관 기한', c.delete_after ? `${esc(c.delete_after)} <span class="${d <= 30 ? 'warn-text' : 'muted'}">(${d < 0 ? -d + '일 지남' : d + '일 남음'})</span>` : '<span class="warn-text">! 미설정</span>')}
       ${row('신청 경로', c.source === 'signup' ? '사전 예약 페이지' : '직접 등록')}${c.notes ? row('메모', `<span class="pre">${esc(c.notes)}</span>`) : ''}</dl></section>
-    <form class="card" data-form="consents" data-id="${c.id}"><h2 class="card-title">✍️ 동의 <span class="count">${agreedN}/${META.consentItems.length}</span></h2>
+    <form class="card" data-form="consents" data-id="${c.id}"><h2 class="card-title">동의 <span class="count">${agreedN}/${META.consentItems.length}</span></h2>
       <p class="muted">동의서를 받은 날짜를 적어 주세요. 비워 두고 체크하면 오늘 날짜로 저장돼요.</p>${rows}
       <p><button class="btn big" type="submit">동의 저장</button></p></form>
-    <details class="card"><summary>✏️ 정보 고치기</summary><form data-form="cust-info" data-id="${c.id}">${customerFields(c)}
+    <details class="card"><summary>정보 고치기</summary><form data-form="cust-info" data-id="${c.id}">${customerFields(c)}
       <h3 class="fs">진행과 보관</h3><div class="row fill"><div><label for="c_status">진행 상태</label><select id="c_status" name="status">${options(META.customerStatus, c.status)}</select></div>
       ${admin ? `<div><label for="c_owner">담당자</label><select id="c_owner" name="owner_id"><option value=""${c.owner_id ? '' : ' selected'}>미배정</option>${TEAM.map(u => `<option value="${u.id}"${u.id === c.owner_id ? ' selected' : ''}>${esc(u.name)}</option>`).join('')}</select></div>` : ''}
       <div><label for="c_delivered">책 전달한 날</label><input id="c_delivered" name="delivered_at" type="date" value="${esc(c.delivered_at)}"></div>
@@ -877,9 +878,9 @@ function tabInfo(c) {
 /* ---------- 내려받기·파기 탭 ---------- */
 function tabManage(c) {
   const admin = isAdmin();
-  return `<section class="card"><h2 class="card-title">⬇️ 파일로 내려받기</h2><p>이 고객의 정보, 동의, 질문, 녹음 글, 이야기를 파일 하나(<code>${esc(c.code)}.md</code>)로 내려받아요. 녹음 파일은 들어가지 않아요. 내려받은 파일은 작업이 끝나면 지워 주세요. 내려받은 기록이 남아요.</p>
+  return `<section class="card"><h2 class="card-title">파일로 내려받기</h2><p>이 고객의 정보, 동의, 질문, 녹음 글, 이야기를 파일 하나(<code>${esc(c.code)}.md</code>)로 내려받아요. 녹음 파일은 들어가지 않아요. 내려받은 파일은 작업이 끝나면 지워 주세요. 내려받은 기록이 남아요.</p>
     <p><button class="btn" data-act="export" data-id="${c.id}">내려받기</button></p></section>
-    <section class="card danger-zone"><h2 class="card-title">🗑 파기</h2>
+    <section class="card danger-zone"><h2 class="card-title">파기</h2>
     ${admin ? `<p>고객 정보, 녹음, 글, 이야기, 질문, 올려 둔 녹음 파일을 <b>모두 지워요. 되돌릴 수 없어요.</b> 고객 번호와 파기한 날, 담당자만 파기 기록에 남아요. 따로 내려받은 파일도 직접 지워 주세요.</p>
     <form data-form="destroy" data-id="${c.id}"><label for="dc">확인을 위해 고객 번호 <b>${esc(c.code)}</b> 를 적어 주세요</label><input id="dc" name="confirm" type="text" autocomplete="off">
     <p><button class="btn danger big" type="submit">파기하기</button></p></form>` : '<p class="box info">파기는 관리자만 할 수 있어요. 관리자에게 부탁해 주세요.</p>'}</section>`;
@@ -949,7 +950,7 @@ function teamBlock(users) {
       <div><label for="un_r">역할</label><select id="un_r" name="role"><option value="staff">담당자</option><option value="admin">관리자</option></select></div></div>
       <p><button class="btn" type="submit">추가하기</button></p></form>`;
 }
-const SET = [['team', '👥', '팀원'], ['ai', '🤖', 'AI 설정·비용'], ['bank', '❓', '질문 은행·문안'], ['destroy', '🗑', '파기 대기'], ['activity', '📜', '활동 기록'], ['help', '💡', '도움말']];
+const SET = [['team', '', '팀원'], ['ai', '', 'AI 설정·비용'], ['bank', '', '질문 은행·문안'], ['destroy', '', '파기 대기'], ['activity', '', '활동 기록'], ['help', '', '도움말']];
 async function pageSettings(sec) {
   if (!isAdmin()) return `<header class="page-head"><h1>설정</h1></header><p class="box info">설정은 관리자만 볼 수 있어요.</p>`;
   if (!SET.some(x => x[0] === sec)) sec = 'team';
@@ -1124,8 +1125,8 @@ const ACTS = {
         res = await api('POST', `/transcripts/${r.id}/to-book`, { force: true });
       }
       if (res && res.story_id && title && title !== String(r.title || '').trim()) await api('PUT', '/stories/' + res.story_id, { title });
-      toast(`📖 책에 넣었어요${res && res.stage ? ` (인생 단계: ${stageName(res.stage)})` : ''}. 책 만들기에 바로 나와요.`); route();
-    } finally { if (el.isConnected) { el.disabled = false; el.innerHTML = '<span aria-hidden="true">📖</span>책에 넣기'; } }
+      toast(`책에 넣었어요${res && res.stage ? ` (인생 단계: ${stageName(res.stage)})` : ''}. 책 만들기에 바로 나와요.`); route();
+    } finally { if (el.isConnected) { el.disabled = false; el.innerHTML = '<span aria-hidden="true"></span>책에 넣기'; } }
   },
   async 'rec-retry'(el) {
     el.disabled = true;
@@ -1325,8 +1326,27 @@ function applyFilter() {
       && (!d || (d === 'now' ? li.dataset.now === '1' : li.dataset.soon === '1'));
     li.hidden = !ok; all++; if (ok) shown++;
   });
-  const n = $('#fcount'); if (n) n.textContent = shown === all ? '' : `${all}명 중 ${shown}명을 보여 줘요.`;
+  const n = $('#fcount'); if (n) n.textContent = !all ? '' : !shown ? '찾는 조건에 맞는 고객이 없어요. 찾기 칸이나 필터를 바꿔 보세요.' : shown === all ? '' : `${all}명 중 ${shown}명을 보여 줘요.`;
+  // 정렬: 기본은 서버 순서(할 일이 있는 고객 먼저)
+  const sort = ($('#fsort') || {}).value || '', ul = $('#clist');
+  if (ul) {
+    const lis = [...ul.querySelectorAll('li[data-q]')];
+    lis.sort((x, y) => sort === 'name' ? x.dataset.name.localeCompare(y.dataset.name, 'ko') : sort === 'due' ? (+x.dataset.due) - (+y.dataset.due) : (+x.dataset.i) - (+y.dataset.i));
+    lis.forEach(li => ul.appendChild(li));
+  }
+  // 고객 화면을 보고 돌아왔을 때 같은 조건으로 보이게 저장
+  try { sessionStorage.setItem('moaon-cfilter', JSON.stringify({ q: ($('#fq') || {}).value || '', s, o, d, sort })); } catch (e) { }
 }
+function restoreCustomers() {
+  let f = null; try { f = JSON.parse(sessionStorage.getItem('moaon-cfilter') || 'null'); } catch (e) { }
+  if (f) {
+    [['#fq', f.q], ['#fs', f.s], ['#fo', f.o], ['#fd', f.d], ['#fsort', f.sort]].forEach(([sel, v]) => { const el = $(sel); if (el && v != null) el.value = v; });
+    applyFilter();
+  }
+  const y = +(sessionStorage.getItem('moaon-cscroll') || 0); sessionStorage.removeItem('moaon-cscroll');
+  if (y) requestAnimationFrame(() => window.scrollTo(0, y));
+}
+document.addEventListener('click', e => { if (e.target.closest('#clist a.cust-link')) try { sessionStorage.setItem('moaon-cscroll', String(window.scrollY)); } catch (er) { } }, true);
 
 /* 30분 동안 아무 조작이 없으면 자동으로 나간다 (개인정보 화면을 켜 둔 채 자리를 비웠을 때를 위해) */
 const IDLE_MS = 30 * 60e3, WARN_MS = 28 * 60e3;

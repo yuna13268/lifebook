@@ -419,3 +419,7 @@ dialog h2{margin:0 0 10px;font-size:23px}
 @media(max-width:520px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.skill-choice{padding:12px}.skill-choice.selected{padding:11px}.studio-banner{display:block}.book-symbol{display:none}.run-action{padding-top:0;width:100%}.run-action .btn{width:100%}.section-heading{align-items:flex-start}.studio-head{display:block}.studio-head .btn{margin-top:12px}.run-history{flex-direction:column;gap:4px}.story-order .btn{min-height:36px;padding:6px}}
 .question-action{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:8px 0}.question-action p{flex:1}.source-compare{margin:16px 0;padding:14px;background:#F2F6F3;border-radius:10px}.source-compare summary{cursor:pointer;font-size:14px;color:var(--brand)}@media(max-width:520px){.question-action{display:block}.question-action .btn{margin-bottom:10px}}
 .question-action{display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:8px 0}.question-action p{flex:1}.source-compare{margin:16px 0;padding:14px;background:#F2F6F3;border-radius:10px}.source-compare summary{cursor:pointer;font-size:16px;color:var(--brand)}
+
+/* 아이콘을 뺀 자리 */
+.mi:empty{display:none}
+.btn > span[aria-hidden="true"]:empty,.bk-big > span[aria-hidden="true"]:empty{display:none}

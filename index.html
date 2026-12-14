@@ -48,8 +48,8 @@ svg { display: block; }
 .narrow { max-width: 780px; }
 section { padding-block: 72px; }
 .band { background: var(--bg); }
-h2 { font-size: clamp(1.75rem, 5.6vw, 2.5rem); line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; color: var(--muted); margin-bottom: 32px; }
-h2 b { color: var(--ink); font-weight: 700; }
+h2 { font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 12px; }
+.lead { max-width: 36em; margin-bottom: 32px; color: var(--muted); font-size: 1.08rem; line-height: 1.6; }
 .caption { margin-top: 16px; color: var(--muted); font-size: .82rem; line-height: 1.5; }
 .card { background: var(--card); border-radius: var(--r-card); padding: 28px 24px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -65,7 +65,7 @@ h2 b { color: var(--ink); font-weight: 700; }
 
 /* 상단 */
 .announce { background: var(--bg); color: var(--ink); text-align: center; font-size: .82rem; padding: 12px 16px; line-height: 1.4; }
-.site-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line-soft); }
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--card); border-bottom: 1px solid var(--line-soft); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 52px; gap: 16px; }
 .logo { font-weight: 700; font-size: 1.12rem; text-decoration: none; letter-spacing: -0.02em; }
 .top-nav { display: none; gap: 28px; font-size: .82rem; }
@@ -73,13 +73,13 @@ h2 b { color: var(--ink); font-weight: 700; }
 .top-nav a:hover { opacity: 1; }
 
 /* 첫 화면 */
-.hero { padding-block: 56px 0; text-align: center; }
-.hero h1 { font-size: clamp(3rem, 12vw, 5.5rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.035em; }
-.hero-sub { margin-top: 10px; font-size: clamp(1.3rem, 4.6vw, 1.9rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
-.hero-price { margin-top: 14px; color: var(--muted); font-size: 1rem; }
-.hero-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; margin-top: 24px; }
+.hero { padding-block: 40px 0; }
+.hero h1 { font-size: clamp(1.9rem, 6.4vw, 3rem); line-height: 1.22; font-weight: 700; letter-spacing: -0.03em; max-width: 15em; }
+.hero-sub { margin-top: 16px; max-width: 32em; color: var(--ink); font-size: 1.08rem; line-height: 1.65; }
+.hero-price { margin-top: 14px; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
 .stage { margin-top: 44px; }
-.stage-inner { position: relative; display: flex; justify-content: center; align-items: center; min-height: 420px; padding: 48px 20px 72px; background: linear-gradient(180deg, var(--bg) 0%, #ECEDEA 100%); border-radius: var(--r-card); overflow: hidden; }
+.stage-inner { position: relative; display: flex; justify-content: center; align-items: center; min-height: 420px; padding: 48px 20px 72px; background: var(--bg); border-radius: var(--r-card); overflow: hidden; }
 .stage .caption { text-align: center; }
 
 .book { position: relative; width: min(58vw, 240px); aspect-ratio: 3 / 4.1; padding: 24px 20px 20px 32px; display: flex; flex-direction: column; color: #F3F6EF; text-align: left; background: var(--action); border-radius: 3px 10px 10px 3px; box-shadow: 0 30px 50px -20px rgba(40,49,57,.45), 10px 10px 0 -2px #fff; transform: rotate(-3deg); }
@@ -88,7 +88,7 @@ h2 b { color: var(--ink); font-weight: 700; }
 .book .title { margin-top: 12px; font-size: clamp(1.5rem, 6.4vw, 2rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.03em; }
 .book .rule { width: 30px; height: 3px; background: var(--sage); margin-top: 14px; border-radius: 2px; }
 .book .foot { margin-top: 12px; font-size: .74rem; opacity: .8; }
-.voice-card { position: absolute; right: 16px; bottom: 24px; width: min(72vw, 250px); padding: 12px; display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; text-align: left; background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.1); }
+.voice-card { position: absolute; right: 16px; bottom: 24px; width: min(72vw, 250px); padding: 12px; display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; text-align: left; background: var(--card); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.1); }
 .voice-card strong { display: block; font-size: .86rem; line-height: 1.3; }
 .voice-time { display: block; font-size: .76rem; color: var(--muted); }
 .qr { width: 100%; height: auto; aspect-ratio: 1; }
@@ -106,7 +106,7 @@ h2 b { color: var(--ink); font-weight: 700; }
 .shelf { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; padding: 4px 20px 28px; scrollbar-width: none; }
 .shelf::-webkit-scrollbar { display: none; }
 .tile { flex: none; width: min(82vw, 320px); scroll-snap-align: start; display: flex; flex-direction: column; background: var(--card); border-radius: var(--r-card); padding: 26px 24px 24px; transition: box-shadow .3s, transform .3s; }
-.tile:hover { box-shadow: 2px 4px 16px rgba(0,0,0,.08); transform: scale(1.01); }
+
 .tile-no { font-size: .82rem; font-weight: 600; color: var(--muted); }
 .tile h3 { margin-top: 6px; font-size: 1.3rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; }
 .tile p { margin-top: 10px; color: var(--muted); font-size: .95rem; line-height: 1.55; flex: 1; }
@@ -160,7 +160,7 @@ h2 b { color: var(--ink); font-weight: 700; }
 .qty button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--card); font: 500 1.05rem var(--sans); color: var(--ink); cursor: pointer; }
 .qty button:hover { border-color: #86868B; }
 .qty output { min-width: 40px; text-align: center; font-weight: 600; }
-.total-bar { position: sticky; bottom: 0; z-index: 5; margin: 32px -20px -72px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 10px; background: rgba(255,255,255,.92); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--line-soft); }
+.total-bar { position: sticky; bottom: 0; z-index: 5; margin: 32px -20px -72px; padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); display: grid; gap: 10px; background: var(--card); border-top: 1px solid var(--line-soft); }
 .total-break { font-size: .82rem; color: var(--muted); line-height: 1.4; }
 .total-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .total-line b { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
@@ -207,9 +207,9 @@ details[open] summary::after { content: "−"; }
 details p { padding: 0 0 22px; color: var(--muted); }
 
 /* 마지막 */
-.final { text-align: center; padding-block: 96px; }
+.final { padding-block: 72px; }
 .final h2 { color: var(--ink); font-weight: 700; margin-bottom: 0; }
-.final p { margin: 16px auto 28px; color: var(--muted); max-width: 30em; }
+.final p { margin: 12px 0 0; color: var(--muted); }
 
 /* 푸터 */
 .site-footer { background: var(--bg); border-top: 1px solid var(--line); padding-block: 24px 40px; font-size: .78rem; line-height: 1.7; color: var(--muted); }
@@ -220,7 +220,7 @@ details p { padding: 0 0 22px; color: var(--muted); }
 /* 신청 폼 */
 dialog { width: min(100%, 540px); max-width: 100%; max-height: 100dvh; margin: auto; padding: 0; border: 0; border-radius: 0; background: var(--card); color: var(--ink); }
 dialog::backdrop { background: rgba(0,0,0,.45); }
-.dlg-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line-soft); }
+.dlg-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--line-soft); }
 .dlg-head h2 { margin: 0; font-size: 1.2rem; color: var(--ink); font-weight: 700; }
 .close { width: 36px; height: 36px; margin-right: -6px; border: 0; border-radius: 50%; background: var(--bg); font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--ink); }
 .dlg-body { padding: 24px; }
@@ -349,7 +349,7 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
 .cmp-list small { display: block; font-size: .8rem; color: var(--muted); }
 .cmp-con { margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(0,0,0,.08); font-size: .86rem; color: #58585D; }
 /* 쿠키 배너 */
-.cookie { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: 12px; padding: 16px 18px; background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border: 1px solid var(--line-soft); border-radius: var(--r-card); box-shadow: 0 12px 32px rgba(0,0,0,.14); display: grid; gap: 12px; }
+.cookie { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: 12px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--r-card); box-shadow: 0 12px 32px rgba(0,0,0,.14); display: grid; gap: 12px; }
 .cookie[hidden] { display: none; }
 .cookie p { font-size: .88rem; line-height: 1.5; }
 .cookie a { color: var(--green-text); }
@@ -370,7 +370,7 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
 }
 
 /* 스크롤 페이드인 */
-.js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s ease; }
+
 .js .reveal.seen { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -398,6 +398,41 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
   .buy-grid { grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; }
   .buy-visual { display: block; position: sticky; top: 76px; }
 }
+
+/* 과정 목록 */
+.steps { display: grid; gap: 0; counter-reset: none; border-top: 1px solid var(--line); }
+.step { display: grid; grid-template-columns: 40px 1fr; gap: 4px 16px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+.step-no { width: 36px; height: 36px; display: grid; place-items: center; border: 1.5px solid var(--action); color: var(--action); border-radius: 50%; font-weight: 700; }
+.step h3 { font-size: 1.22rem; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
+.step p { margin-top: 8px; color: var(--muted); line-height: 1.6; }
+.step-link { display: inline-block; margin-top: 10px; font-size: .98rem; min-height: 44px; line-height: 44px; }
+.step .tile-visual { grid-column: 2; margin-top: 16px; background: var(--card); border: 1px solid var(--line-soft); }
+.who { display: grid; gap: 16px; margin-top: 32px; }
+.who > div { padding: 22px 22px; background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--r-ctl); }
+.who h3 { font-size: 1.08rem; font-weight: 700; }
+.who p { margin-top: 8px; color: var(--muted); font-size: .97rem; line-height: 1.6; }
+/* 말씀 → 문장 */
+.speech { display: grid; gap: 12px; margin-bottom: 28px; }
+.speech figure { padding: 20px 22px; border-radius: var(--r-ctl); border: 1px solid var(--line); }
+.speech figure:last-child { border: 2px solid var(--action); }
+.speech figcaption { font-size: .88rem; font-weight: 700; color: var(--green-text); margin-bottom: 8px; }
+.speech figure:first-child figcaption { color: var(--muted); }
+.speech p { font-size: 1.05rem; line-height: 1.75; }
+/* 약속: 같은 카드 반복 대신 구분선 목록 */
+.promise-grid { gap: 0 32px; }
+.card.promise { background: none; border-radius: 0; padding: 22px 0; border-top: 1px solid var(--line); }
+/* 마지막 안내 */
+.after { list-style: decimal; padding-left: 1.3em; margin: 16px 0 24px; max-width: 34em; }
+.after li { margin-top: 6px; line-height: 1.6; }
+@media (min-width: 720px) {
+  .who, .speech { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 960px) {
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .hero .stage { margin-top: 0; }
+  .step { grid-template-columns: 40px minmax(0, 1fr) 300px; }
+  .step .tile-visual { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; align-self: start; }
+}
 </style>
 </head>
 <body>
@@ -415,7 +450,7 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
       <a href="#inside">책 안쪽</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="#buy" data-cta="header">사전 예약</a>
+    <a class="btn btn-primary btn-sm" href="#buy" data-cta="header">사전 예약하기</a>
   </div>
 </header>
 
@@ -424,12 +459,14 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
 <!-- 첫 화면: 상품 이름, 한 줄 설명, 시작 가격, 상품 그림 -->
 <section class="hero">
   <div class="wrap">
-    <h1>모아온</h1>
-    <p class="hero-sub">펼치면 부모님 목소리가 들리는 책.</p>
-    <p class="hero-price">실물 책 <span data-from-price>39,900원</span>부터 · 목소리 QR 책은 149,000원 · 지금은 결제 없이 사전 예약</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#buy" data-cta="hero">구성 고르기</a>
-      <a class="link-more" href="#inside" data-sample="hero">책 안쪽 보기 <span aria-hidden="true">›</span></a>
+    <div class="hero-text">
+      <h1>부모님이 말로 들려주신 인생 이야기를 책으로 만듭니다</h1>
+      <p class="hero-sub">부모님은 휴대폰으로 온 링크를 열고 오늘의 질문에 말로 답하시면 됩니다. 모아온이 녹음을 글로 옮겨 살아온 순서대로 엮고, Standard부터는 이야기마다 목소리를 QR로 담습니다.</p>
+      <p class="hero-price">실물 책 <span data-from-price>39,900원</span>부터, 목소리 QR 책은 149,000원 (예상 가격)<br>지금은 결제 없이 사전 예약만 받습니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#buy" data-cta="hero">구성 고르고 사전 예약하기</a>
+        <a class="link-more" href="#inside" data-sample="hero">책에 실리는 모습 보기 <span aria-hidden="true">›</span></a>
+      </div>
     </div>
     <figure class="stage">
       <!-- 이미지 교체 자리: 실제 책 사진이 준비되면 .stage 안을 <img>로 교체 -->
@@ -467,44 +504,63 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
 <!-- 작동 방식: 옆으로 넘기는 카드 -->
 <section class="band" id="how">
   <div class="wrap reveal">
-    <h2><b>작동 방식.</b> 부모님은 말씀만 하시면 됩니다.</h2>
+    <h2>책이 만들어지는 과정</h2>
+    <p class="lead">부모님은 휴대폰으로 질문에 말로 답하시면 됩니다. 질문 고르기와 글 정리, 책 제작은 가족과 모아온이 맡습니다.</p>
   </div>
-  <div class="shelf reveal" role="list" tabindex="0" aria-label="작동 방식 4단계. 좌우로 넘겨 보세요">
-    <article class="tile" role="listitem">
-      <span class="tile-no">1</span>
+  <div class="wrap"><ol class="steps">
+    <li class="step">
+      <span class="step-no" aria-hidden="true">1</span>
+      <div class="step-body">
       <h3>가족이 질문을 함께 고릅니다.</h3>
       <p>어린 시절부터 지금까지 살아온 순서대로 짠 질문 목록에서 고르고, 직접 여쭙고 싶던 질문도 넣습니다.</p>
+      <a class="link-more step-link" href="#questions">질문 예시 보기 <span aria-hidden="true">›</span></a>
+      </div>
       <div class="tile-visual pick" aria-hidden="true"><span class="on">첫 월급 받던 날</span><span class="on">결혼식 날 날씨</span><span>내 이름을 지은 사연</span></div>
-    </article>
-    <article class="tile" role="listitem">
-      <span class="tile-no">2</span>
+    </li>
+    <li class="step">
+      <span class="step-no" aria-hidden="true">2</span>
+      <div class="step-body">
       <h3>매일 조금씩, 말로 답합니다.</h3>
-      <p>휴대폰에 받아 둔 링크를 열면 오늘 여쭤볼 질문이 몇 개씩, 살아온 순서대로 나옵니다. 녹음 버튼만 누르면 됩니다.</p>
+      <p>휴대폰에 받아 둔 링크를 열면 오늘 여쭤볼 질문이 몇 개씩, 살아온 순서대로 나옵니다. 녹음 버튼을 누르고 말씀하신 뒤 보내기를 누르면 됩니다. 앱 설치와 회원가입은 없습니다.</p>
+      <a class="link-more step-link" href="r/?demo=1&amp;who=parent" target="_blank" rel="noopener" data-sample="record-demo">녹음 화면 체험하기 (예시) <span aria-hidden="true">›</span></a>
+      </div>
       <div class="tile-visual" aria-hidden="true">
         <div class="bubble"><small>오늘의 질문 · 청년 시절</small>첫 월급을 받으신 날, 가장 먼저 무엇을 하셨어요?</div>
       </div>
-    </article>
-    <article class="tile" role="listitem">
-      <span class="tile-no">3</span>
+    </li>
+    <li class="step">
+      <span class="step-no" aria-hidden="true">3</span>
+      <div class="step-body">
       <h3>녹음이 글로 정리됩니다.</h3>
-      <p>말투는 살려 읽기 좋은 문장으로 다듬고, 가족이 읽어 보고 고칠 수 있습니다.</p>
+      <p>Basic은 AI가 말씀을 글 초안으로 정리하고, Standard부터는 담당자가 말투를 살려 원고를 편집합니다. 가족이 읽어 보고 고칠 수 있습니다.</p>
+      <a class="link-more step-link" href="#inside">말씀이 문장이 되는 예 보기 <span aria-hidden="true">›</span></a>
+      </div>
       <div class="tile-visual" aria-hidden="true">
         <div class="record"><span class="rec-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm7-4a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.9V21a1 1 0 1 0 2 0v-3.1A7 7 0 0 0 19 11Z"/></svg></span><div class="wave" data-wave="22"></div></div>
       </div>
-    </article>
-    <article class="tile" role="listitem">
-      <span class="tile-no">4</span>
+    </li>
+    <li class="step">
+      <span class="step-no" aria-hidden="true">4</span>
+      <div class="step-body">
       <h3>책을 받고, QR로 다시 듣습니다.</h3>
       <p>이야기는 어린 시절부터 지금까지 순서대로 엮이고, 이야기마다 그날의 녹음이 QR로 남습니다. (Standard 이상)</p>
+      <a class="link-more step-link" href="#inside">책 안쪽 보기 <span aria-hidden="true">›</span></a>
+      </div>
       <div class="tile-visual scan" aria-hidden="true"><svg class="qr" data-qr viewBox="0 0 25 25"></svg><div><b>QR을 찍으면</b><span>어머니 목소리로 재생</span></div></div>
-    </article>
+    </li>
+  </ol>
+  <div class="who">
+    <div><h3>부모님이 직접 녹음하실 때</h3><p>부모님 휴대폰으로 받은 링크를 열면 질문이 크게 보이고, 질문을 소리로 들을 수도 있습니다. 녹음 버튼을 누르고 말씀하신 뒤 보내기를 누르면 됩니다.</p></div>
+    <div><h3>자녀가 곁에서 도와드릴 때</h3><p>자녀용 링크로 같은 질문을 보며 부모님께 여쭙고, 그 자리에서 대신 녹음해 보낼 수 있습니다. 링크에는 이렇게 물어보면 좋다는 안내가 함께 나옵니다.</p></div>
+  </div>
   </div>
 </section>
 
 <!-- 구입하기: 옵션을 고르며 합계를 보는 구성 -->
 <section class="pricing" id="buy">
   <div class="wrap">
-    <h2><b>구성 고르기.</b> 꼭 맞는 기록으로.</h2>
+    <h2>구성과 가격</h2>
+    <p class="lead">책 분량과 글을 정리하는 방식에 따라 세 가지 구성이 있습니다.</p>
     <p class="notice">지금은 결제되지 않습니다. 아래는 정식 오픈 전 예상 가격이며, 실제 가격은 달라질 수 있습니다.</p>
     <div class="buy-grid">
       <div class="buy-visual" aria-hidden="true">
@@ -555,7 +611,8 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
 <!-- 질문 예시 -->
 <section class="band" id="questions">
   <div class="wrap reveal">
-    <h2><b>질문 예시.</b> 어린 시절부터 지금까지, 살아온 순서대로 매일 조금씩 여쭙니다.</h2>
+    <h2>이런 질문을 여쭙니다</h2>
+    <p class="lead">어린 시절부터 지금까지, 살아온 순서대로 매일 몇 개씩 여쭙니다.</p>
     <div class="card">
       <ul class="question-wall">
         <li>제 이름은 누가, 왜 그렇게 지으셨어요?</li>
@@ -579,7 +636,12 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
 <!-- 책 안쪽 -->
 <section id="inside">
   <div class="wrap reveal">
-    <h2><b>책 안쪽.</b> 읽다가 QR을 찍으면 그 목소리가 나옵니다.</h2>
+    <h2>말씀이 책의 문장이 되기까지</h2>
+    <p class="lead">말투는 살리고 반복과 군말만 덜어 읽기 좋게 정리합니다. Standard부터는 이야기마다 QR을 넣어, 찍으면 그날의 목소리가 나옵니다.</p>
+    <div class="speech">
+      <figure><figcaption>녹음에서 받아 적은 말씀</figcaption><p>그해 봄에, 음, 처음 출근을 했지. 그 구두가, 새로 산 구두가 작아 가지고 발이 얼마나 아프던지. 그래도 뭐 버스에서 내려서 회사 간판을 딱 보는데, 괜히 어깨가 펴지더라고.</p></figure>
+      <figure><figcaption>책에 실리는 문장</figcaption><p>그해 봄에 처음 출근을 했어. 새로 산 구두가 작아서 발이 얼마나 아프던지. 그래도 버스에서 내려 회사 간판을 보는데, 괜히 어깨가 펴지더라.</p></figure>
+    </div>
     <div class="sample-grid">
       <div class="card">
         <ol class="toc">
@@ -607,14 +669,15 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
         </div>
       </article>
     </div>
-    <p class="caption">목차와 문장은 이해를 돕기 위해 만든 가상의 예시이며, 재생 화면에서는 소리가 나오지 않습니다.</p>
+    <p class="caption">말씀, 목차, 문장은 이해를 돕기 위해 만든 가상의 예시입니다. 실제 완성 책 사진은 정식 오픈 전에 올릴 예정이며, 재생 화면에서는 소리가 나오지 않습니다.</p>
   </div>
 </section>
 
 <!-- 모아온만의 차이 -->
 <section class="band" id="trust">
   <div class="wrap reveal">
-    <h2><b>모아온의 약속.</b> 부모님의 목소리는 가족의 것입니다.</h2>
+    <h2>녹음과 이야기를 다루는 원칙</h2>
+    <p class="lead">부모님의 목소리와 이야기는 가족의 것입니다.</p>
     <div class="promise-grid">
       <div class="card promise"><svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16l-1 4z"/><path d="M3 3l18 18"/></svg><h3>글쓰기도, 앱 설치도 없습니다.</h3><p>휴대폰으로 온 링크를 누르고 말씀하시면 됩니다. 회원가입과 비밀번호도 필요 없습니다.</p></div>
       <div class="card promise"><svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>동의 없이 AI 학습에 쓰지 않습니다.</h3><p>녹음과 이야기는 책을 만드는 데 씁니다. 인식 개선에는 따로 동의한 음성만 씁니다.</p></div>
@@ -628,7 +691,8 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
 <!-- 비교: 자서전 대필과 실제로 다른 점. 비용은 비교하지 않는다. 확인하지 못한 다른 서비스의 사실은 '업체마다 달라요'로 쓴다. -->
 <section id="compare">
   <div class="wrap reveal">
-    <h2><b>자서전 대필과 무엇이 다를까요.</b> 둘 다 부모님 이야기를 책으로 남깁니다.</h2>
+    <h2>자서전 대필과 무엇이 다를까요</h2>
+    <p class="lead">둘 다 부모님 이야기를 책으로 남깁니다. 이야기를 모으는 방식이 다릅니다.</p>
     <div class="diff card">
       <div class="diff-head" aria-hidden="true"><span></span><b class="ours">모아온</b><b>자서전 대필</b></div>
       <dl class="diff-list">
@@ -650,7 +714,7 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
 <!-- FAQ: 미정 항목은 확정된 것처럼 쓰지 않음 -->
 <section id="faq">
   <div class="wrap narrow reveal">
-    <h2><b>자주 묻는 질문.</b></h2>
+    <h2 style="margin-bottom:24px">자주 묻는 질문</h2>
     <div class="faq-list">
       <details open><summary>AI가 우리 부모님 이야기를 학습하나요?</summary><p>따로 동의하지 않으면 학습에 쓰지 않습니다. 부모님의 목소리와 이야기는 말씀을 글로 옮기고 정리하는 등 책을 만드는 데 사용합니다. 음성 인식 개선에는 별도로 동의하신 음성만 씁니다.</p></details>
       <details><summary>지금 신청하면 바로 결제되나요?</summary><p>아니요. 지금은 사전 예약만 받고 있어 결제되지 않습니다. 정식 오픈 때 연락을 받으신 뒤 이용 여부를 정하시면 됩니다.</p></details>
@@ -673,8 +737,11 @@ input[type=text]:focus, select:focus { border-color: var(--action); outline: 2px
 <!-- 마지막 -->
 <section class="final band">
   <div class="wrap reveal">
-    <h2>기록은 나중에도 만들 수 있지만,<br>물어보는 건 지금 할 수 있습니다.</h2>
-    <p>사전 예약을 남겨 주시면 정식 오픈 때 가장 먼저 연락드리겠습니다.</p>
+    <h2>사전 예약 후에는 이렇게 진행됩니다</h2>
+    <ol class="after">
+      <li>남겨 주신 연락처로 정식 오픈 소식과 확정 가격을 먼저 보내 드립니다.</li>
+      <li>안내를 보신 뒤 이용 여부를 정하시면 됩니다. 그때까지 결제되는 금액은 없습니다.</li>
+    </ol>
     <button class="btn btn-primary" type="button" data-open-form="final">사전 예약하기</button>
     <p class="caption">결제 정보는 받지 않습니다.</p>
   </div>

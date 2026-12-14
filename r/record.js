@@ -263,7 +263,7 @@ function showHome() {
         <button type="button" class="big outline" data-act="more-q">더 이야기하기</button><p class="hint">다음 질문을 ${Math.min(5, td.left_total || 5)}개 더 볼 수 있어요.</p></section>`
       : `${recBtn}
     <h2>${n ? listTitle : '오늘은 정해진 질문이 없어요'}</h2>
-    ${n ? `<ol class="qlist">${qs.map((q, i) => `<li><span class="qno" aria-hidden="true">${i + 1}</span><span class="qtext">${q.stage && (i === 0 || qs[i - 1].stage !== q.stage) ? `<small class="qst">${esc(stageName(q.stage))}</small>` : ''}${esc(q.text)}</span>${PARENT ? `<button type="button" class="say" data-say="${i}" aria-label="${i + 1}번 질문 소리로 듣기">🔊 듣기</button>` : ''}</li>`).join('')}</ol>
+    ${n ? `<ol class="qlist">${qs.map((q, i) => `<li><span class="qno" aria-hidden="true">${i + 1}</span><span class="qtext">${q.stage && (i === 0 || qs[i - 1].stage !== q.stage) ? `<small class="qst">${esc(stageName(q.stage))}</small>` : ''}${esc(q.text)}</span>${PARENT ? `<button type="button" class="say" data-say="${i}" aria-label="${i + 1}번 질문 소리로 듣기">질문 듣기</button>` : ''}</li>`).join('')}</ol>
       ${td && !td.more ? `<p class="hint center">답하지 못한 질문은 내일 이어서 나와요.</p>` : ''}`
       : `<p class="empty">살아오신 이야기 중 떠오르는 장면을 자유롭게 녹음해 주세요.</p>`}`}
     ${(n || todayDone) && CAN_RECORD ? '<button type="button" class="link block" data-act="free">질문 없이 자유롭게 녹음하기</button>' : ''}
@@ -506,7 +506,8 @@ function showRecorder(focusQ) {
         : `<div class="meter" aria-hidden="true"><i id="lvl"></i></div><p class="lvlmsg" id="lvlmsg" aria-live="polite">${paused ? '잠시 멈췄어요. \'계속 녹음\'을 누르면 이어서 녹음돼요.' : '말씀하시면 막대가 움직여요.'}</p>
            ${R.rec && R.rec.pause ? (paused ? '<button type="button" class="big go" data-act="resume">▶ 계속 녹음</button>' : '<button type="button" class="pill-btn" data-act="pause">Ⅱ 잠시 멈춤</button>') : ''}`}
     </section>
-    ${q ? `<section class="card qcard" aria-label="지금 질문"><small>${q.stage ? `${esc(stageName(q.stage))} · ` : ''}질문 ${R.qi + 1} / ${n}</small><h1>${esc(q.text)}</h1>${PARENT ? '<button type="button" class="say" data-act="say">🔊 다시 듣기</button>' : ''}
+    ${q ? `<section class="card qcard" aria-label="지금 질문"><small>${q.stage ? `${esc(stageName(q.stage))} · ` : ''}질문 ${R.qi + 1} / ${n}</small><h1>${esc(q.text)}</h1>${PARENT ? '<button type="button" class="say" data-act="say">질문 다시 듣기</button>' : ''}
+      <p class="qtip">${PARENT ? '언제, 어디서, 누구와 있었는지부터 떠올려 말씀해 보세요. 짧게 말씀하셔도 괜찮아요.' : '부모님이 답하시면 \'그때 어디 계셨어요?\', \'누구랑 같이 계셨어요?\'처럼 이어서 여쭤봐 주세요.'}</p>
       ${last ? `<p class="hint">마지막 질문이에요. 다 말씀하셨으면 아래 <b>'녹음 끝내기'</b>를 누르세요.</p>` : `<button type="button" class="big outline next" data-act="next">다음 질문 ›</button>`}
       ${R.qi > 0 ? '<button type="button" class="link" data-act="prev">‹ 이전 질문으로</button>' : ''}</section>`
       : `<section class="card qcard"><small>자유 녹음</small><h1>${PARENT ? '떠오르는 이야기를 편하게 말씀해 주세요' : '부모님이 하고 싶으신 이야기를 들어 주세요'}</h1></section>`}
