@@ -1,0 +1,59 @@
+/* 책 만들기 화면(#/studio)만의 모양. studio.js가 처음 열릴 때 이 파일을 붙인다. 글자 16px 이상, 버튼 44px 이상. */
+.bk-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin: 0 0 18px; }
+.bk-head h1 { margin: 0; font-size: 30px; line-height: 1.3; }
+.bk-lead { font-size: 17px; color: var(--muted, #4F5861); margin: 6px 0 0; }
+.bk-card { max-width: 860px; }
+.bk-h2 { font-size: 21px; margin: 0 0 12px; }
+
+/* 고객 고르기 */
+.bk-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.bk-person { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 16px; background: var(--card, #fff); box-shadow: 0 0 0 1px var(--line, #DEE5E1); color: inherit; text-decoration: none; font-size: 16px; min-height: 44px; }
+.bk-person:hover, .bk-person:focus-visible { box-shadow: 0 0 0 2px var(--brand, #244F43); }
+.bk-person b { font-size: 20px; }
+.bk-person-book { font-size: 28px; }
+
+/* 준비 확인: 색 + 기호 + 글자 */
+.bk-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bk-checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; padding: 12px 14px; border-radius: 12px; background: #F6F8F7; }
+.bk-checks small { display: block; font-size: 16px; color: var(--muted, #4F5861); margin-top: 3px; line-height: 1.5; }
+.bk-mark { flex: none; width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
+li.bk-ok { background: var(--ok-bg, #E1F0E6); } li.bk-ok .bk-mark { background: var(--ok, #1B4D36); color: #fff; }
+li.bk-no { background: #FBE9E7; } li.bk-no .bk-mark { background: #A3321F; color: #fff; }
+li.bk-info .bk-mark { background: #fff; box-shadow: 0 0 0 1px var(--line, #DEE5E1); }
+.bk-person .bk-ok { color: var(--ok, #1B4D36); font-weight: 600; }
+.bk-person .bk-no { color: #A3321F; font-weight: 600; }
+.bk-link { border: 0; background: none; padding: 0 2px; min-height: 0; font: inherit; color: var(--blue, #1D4E89); text-decoration: underline; cursor: pointer; }
+
+/* 고르는 칸 */
+.bk-form { display: grid; gap: 14px; margin: 0 0 6px; }
+.bk-field { display: grid; gap: 6px; font-size: 17px; font-weight: 600; }
+.bk-field input, .bk-field textarea { font-size: 17px; min-height: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line, #DEE5E1); font-weight: 400; }
+.bk-choice { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.bk-choice legend { font-size: 17px; font-weight: 600; margin-bottom: 6px; padding: 0; }
+.bk-choice label { flex: 1 1 200px; display: flex; gap: 10px; align-items: center; min-height: 56px; padding: 10px 14px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line, #DEE5E1); cursor: pointer; font-size: 17px; }
+.bk-choice label:has(input:checked) { box-shadow: 0 0 0 2px var(--brand, #244F43); background: #F1F6F3; }
+.bk-choice input, .bk-check input { width: 22px; height: 22px; accent-color: var(--brand, #244F43); }
+.bk-choice small { display: block; font-size: 16px; color: var(--muted, #4F5861); }
+.bk-check { display: flex; gap: 10px; align-items: center; font-size: 17px; min-height: 44px; }
+.bk-check small { font-size: 16px; color: var(--muted, #4F5861); }
+.bk-more summary { font-size: 16px; cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--muted, #4F5861); }
+.bk-more .bk-field { margin-top: 8px; }
+.bk-est { font-size: 17px; margin: 10px 0 12px; }
+
+/* 큰 버튼 하나 */
+.bk-big { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 420px; min-height: 64px; border: 0; border-radius: 999px; background: var(--brand, #244F43); color: #fff; font-size: 22px; font-weight: 700; cursor: pointer; }
+.bk-big:hover:not(:disabled) { background: var(--brand-dark, #183F34); }
+.bk-big:disabled { background: #9AA6A0; cursor: not-allowed; }
+.bk-why { font-size: 16px; color: #A3321F; margin: 10px 0 0; }
+
+/* 만든 책 */
+.bk-bar { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+.bk-pages { font-size: 19px; margin: 0; }
+.bk-pages b { font-size: 26px; }
+.bk-pages small { display: block; font-size: 16px; color: var(--muted, #4F5861); }
+.bk-meta { font-size: 16px; color: var(--muted, #4F5861); margin: 4px 0 0; }
+.bk-pdf { max-width: 260px; min-height: 56px; font-size: 19px; }
+.bk-made .hint { font-size: 16px; }
+.bk-frame { display: block; width: 100%; height: min(82vh, 900px); border: 0; border-radius: 14px; background: #d9d6ce; box-shadow: 0 0 0 1px var(--line, #DEE5E1); margin: 0 0 18px; }
+.bk-fold > summary { font-size: 17px; font-weight: 600; cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+@media (max-width: 640px) { .bk-head { flex-direction: column; } .bk-head h1 { font-size: 25px; } .bk-frame { height: 70vh; } }

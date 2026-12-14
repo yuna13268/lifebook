@@ -619,10 +619,20 @@ async function send() {
 }
 function showDone() {
   show(`<section class="card center done"><p class="check" aria-hidden="true">✓</p><h1>잘 받았어요</h1>
-    <p>${PARENT ? '소중한 이야기 고맙습니다. 담당자가 글로 옮겨 정리할게요.' : '담당자가 녹음을 글로 옮겨 정리할게요. 이야기 속에서 더 듣고 싶은 장면이 있으면 다음 질문으로 보내 드려요.'}</p>
+    <p>${PARENT ? '소중한 이야기 고맙습니다. 글로 옮기고 읽기 좋게 다듬어서 책에 담을게요.' : '녹음을 글로 옮기고 읽기 좋게 다듬은 뒤, 담당자가 확인해서 책에 넣어요. 이야기 속에서 더 듣고 싶은 장면이 있으면 다음 질문으로 보내 드려요.'}</p>
+    <p class="next-q" id="nextq" hidden></p>
     <button type="button" class="big go" data-act="home">처음 화면으로</button></section>`);
   // 답한 질문이 빠진 새 목록을 받아 둡니다. '처음 화면으로'는 이것을 기다립니다.
-  infoRefresh = call({ action: 'info' }).then(d => { INFO = d; INFO_DAY = kstDay(); }).catch(() => { }).finally(() => { infoRefresh = null; });
+  infoRefresh = call({ action: 'info' }).then(d => { INFO = d; INFO_DAY = kstDay(); nextLine(); }).catch(() => { }).finally(() => { infoRefresh = null; });
+}
+// 다음에 무엇이 열리는지 한 줄로: 오늘 몫(5개)을 다 했으면 내일, 남았으면 몇 개, 없으면 준비되면.
+function nextLine() {
+  const el = document.getElementById('nextq'); if (!el || !INFO || !INFO.consent_ok) return;
+  const td = INFO.today || null, n = (INFO.questions || []).length;
+  el.textContent = td && td.done && !n ? '오늘 질문은 다 하셨어요. 다음 질문은 내일 이 링크에서 열려요.'
+    : n ? `오늘 여쭤볼 질문이 ${n}개 더 있어요. '처음 화면으로'를 누르면 이어서 할 수 있어요.`
+    : '새 질문이 준비되면 이 링크에서 보여 드려요.';
+  el.hidden = false; announce(el.textContent);
 }
 
 /* ---------- 보내지 못한 녹음 이어서 보내기 ---------- */
@@ -680,8 +690,11 @@ async function aiStart() {
   const btn = app.querySelector('[data-act="ai-go"], [data-act="ai-retry"]'), label = btn ? btn.textContent : '';
   if (btn) { btn.disabled = true; btn.textContent = '연결하는 중…'; if (!document.getElementById('michelp')) btn.insertAdjacentHTML('afterend', '<div id="michelp"></div>'); }
   holdWake(); // 연결하는 동안에도 화면이 꺼지지 않게
-  try { const s = await askMic({ audio: true }); s.getTracks().forEach(t => t.stop()); }
-  catch (e) { if (btn) { btn.disabled = false; btn.textContent = label; } releaseWake(); return micHelp(e); }
+  // 체험 모드는 가짜 대화라 마이크가 없어도 둘러볼 수 있게 한다
+  if (!DEMO) {
+    try { const s = await askMic({ audio: true }); s.getTracks().forEach(t => t.stop()); }
+    catch (e) { if (btn) { btn.disabled = false; btn.textContent = label; } releaseWake(); return micHelp(e); }
+  }
   if (!navigator.onLine) { releaseWake(); return showAiProblem('offline'); }
   let d;
   try { await loadSdk(); d = await call({ action: 'ai_start' }); }
@@ -755,7 +768,7 @@ function showAiProblem(kind, err) {
   announce(T);
 }
 function showAiDone() {
-  show(`<section class="card center done"><p class="check" aria-hidden="true">✓</p><h1>고맙습니다</h1><p>들려주신 이야기는 담당자가 글로 옮겨 정리할게요. 더 하고 싶은 이야기가 있으면 언제든 다시 눌러 주세요.</p>
+  show(`<section class="card center done"><p class="check" aria-hidden="true">✓</p><h1>고맙습니다</h1><p>들려주신 이야기는 읽기 좋게 다듬어서 책에 담을게요. 더 하고 싶은 이야기가 있으면 언제든 다시 눌러 주세요.</p>
     <button type="button" class="big go" data-act="home">처음 화면으로</button></section>`);
 }
 // 체험 모드: 진짜 AI 대신 말하기·듣기를 번갈아 보여 주는 가짜 대화

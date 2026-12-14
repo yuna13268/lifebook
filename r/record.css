@@ -161,3 +161,4 @@ button:focus-visible,summary:focus-visible,select:focus-visible,a:focus-visible,
 .qst{display:block;font-size:calc(var(--fs) - 4px);font-weight:800;color:var(--brand);margin-bottom:2px}
 .today-done{box-shadow:0 0 0 2px var(--brand)}
 .today-done h2{margin:0 0 8px;font-size:var(--fs-h1)}
+.done .next-q{margin:14px 0 4px;padding:12px 14px;background:var(--brand-weak);border-radius:12px;color:var(--brand-dark);font-weight:600}

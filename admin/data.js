@@ -156,12 +156,27 @@ const API = (() => {
 
   /* 오늘의 업무 = 한 바퀴 처리: ① AI(와 팀원)가 제안한 질문 초안 ② 확인할 AI 정리본 ③ 글로 옮기지 못했거나 자동 정리를 건너뛴 녹음.
      칸(source, reason, stt_status, loop_status …)은 ai-intro migration으로 생긴다. '*'로 읽어서 칸이 없어도 깨지지 않게 한다. */
-  const LOOP_RUNNING = ['대기', '교정', '정리', '질문'];
+  /* 녹음 카드 상태: after-rec의 DB 보기 recording_cards(녹음 1개당 1행, kind·step·action…)를 그대로 쓴다.
+     보기가 아직 운영에 없으면 null을 돌려주고, 화면(app.js)이 transcripts 칸으로 대신 계산한다. */
+  async function recordingCards(query) {
+    const { data, error } = await query;
+    if (error) { console.warn('recording_cards', error.message); return null; }
+    return data;
+  }
+  /* 녹음 한 개를 화면이 쓰는 모양으로: 원문, 최신 다듬은 글(사람/AI), 서버가 계산한 카드(card) */
+  function recRow(t, card) {
+    const vers = (t.transcript_versions || []).filter(v => String(v.clean || '').trim()).sort((a, b) => b.id - a.id), latest = vers[0];
+    return { id: t.id, customer_id: t.customer_id, plan_id: t.plan_id, title: t.title, status: t.status, created: kst(t.created_at), audio_name: t.audio_name, audio_path: t.audio_path, has_audio: !!t.audio_path,
+      raw: t.raw || '', marks: t.marks || null, draft: latest ? latest.clean : '', draft_ai: !!(latest && !latest.edited_by),
+      stt_status: t.stt_status || null, stt_note: t.stt_note || '', loop_status: t.loop_status || null, loop_note: t.loop_note || '', loop_attempts: t.loop_attempts || 0, card: card || null };
+  }
+  /* 오늘 할 일: ① 사람이 눌러야 하는 녹음 카드(+ 자동 처리 중인 수) ② 질문 초안 ③ AI 대화 기록(녹음 파일 대기·주의 표시) */
   route('GET', '/today', async () => {
-    const [drafts, trs, customers] = await Promise.all([
+    const [drafts, customers, cards, sessions] = await Promise.all([
       run(sb.from('plans').select('*').eq('status', '초안').order('customer_id').order('week').order('id')),
-      run(sb.from('transcripts').select('*, transcript_versions(id,clean,edited_by,created_at)').in('status', ['녹취 도착', '정리 중']).order('id', { ascending: false }).limit(80)),
       run(sb.from('customers').select('id,code,parent_name,parent_gender')),
+      recordingCards(sb.from('recording_cards').select('*').neq('kind', 'in_book').order('transcript_id', { ascending: false }).limit(200)),
+      aiSessions(sb.from('ai_sessions').select(AI_COLS)),
     ]);
     const C = Object.fromEntries(customers.map(c => [c.id, c]));
     const who = r => ({ code: C[r.customer_id]?.code || '', parent_name: C[r.customer_id]?.parent_name || '', parent_gender: C[r.customer_id]?.parent_gender || null });
@@ -169,20 +184,31 @@ const API = (() => {
     const srcs = srcIds.length ? await run(sb.from('transcripts').select('id,title,created_at').in('id', srcIds)) : [];
     const S = Object.fromEntries(srcs.map(t => [t.id, { title: t.title, created: kst(t.created_at) }]));
     const proposals = drafts.map(p => ({ ...p, ...who(p), source: p.source || 'staff', from: p.from_transcript_id ? S[p.from_transcript_id] || null : null }));
-    const reviews = [], problems = [];
-    let running = 0;
-    trs.forEach(t => {
-      const vers = (t.transcript_versions || []).sort((a, b) => b.id - a.id), latest = vers[0];
-      const base = { id: t.id, customer_id: t.customer_id, title: t.title, status: t.status, created: kst(t.created_at), audio_name: t.audio_name, has_audio: !!t.audio_path,
-        stt_status: t.stt_status || null, stt_note: t.stt_note || '', loop_status: t.loop_status || null, loop_note: t.loop_note || '', loop_attempts: t.loop_attempts || 0, ...who(t) };
-      const hasRaw = !!String(t.raw || '').trim();
-      if (LOOP_RUNNING.includes(t.loop_status)) running++;
-      if (latest && !latest.edited_by && hasRaw) reviews.push({ ...base, raw: t.raw, draft: latest.clean, draft_id: latest.id, draft_at: kst(latest.created_at) });
-      else if (t.stt_status === '실패' || t.loop_status === '실패' || t.loop_status === '건너뜀' || (t.audio_path && !hasRaw && !['대기', '진행 중'].includes(t.stt_status)))
-        problems.push(base);
-    });
-    return { proposals, reviews, problems, running };
+    const TCOLS = '*, transcript_versions(id,clean,edited_by,created_at)';
+    let recordings;
+    if (cards) {
+      const need = cards.filter(k => k.action), K = Object.fromEntries(cards.map(k => [k.transcript_id, k]));
+      const trs = need.length ? await run(sb.from('transcripts').select(TCOLS).in('id', need.map(k => k.transcript_id))) : [];
+      recordings = trs.map(t => ({ ...recRow(t, K[t.id]), ...who(t) }));
+      recordings.running = cards.filter(k => k.waiting).length;
+    } else {
+      // 보기가 없을 때: 아직 책에 넣지 않은 녹음을 모두 보내고 화면이 상태를 계산한다
+      const [trs, booked] = await Promise.all([
+        run(sb.from('transcripts').select(TCOLS).neq('status', '확정').order('id', { ascending: false }).limit(120)),
+        run(sb.from('stories').select('transcript_id').eq('status', '확정').not('transcript_id', 'is', null)),
+      ]);
+      const inBook = new Set(booked.map(s => s.transcript_id));
+      recordings = trs.filter(t => !inBook.has(t.id)).map(t => ({ ...recRow(t), ...who(t) }));
+    }
+    const week = Date.now() - 7 * 864e5;
+    const watch = sessions.filter(s => s.audio_pending || (s.safety_note && new Date(s.created_at).getTime() > week)).map(s => ({ ...s, ...who(s) }));
+    return { proposals, recordings, running: recordings.running, sessions: watch };
   });
+  /* 책에 넣기 (after-rec 1-1): 최신 다듬은 글 → 없으면 원문으로 stories를 만들거나 갱신하고 '확정', stage는 질문에서 물려받는다.
+     응답 { story_id, status:'확정', stage, created, text_from, kept_edits } 또는 { need_confirm, message } */
+  route('POST', '/transcripts/(\\d+)/to-book', async ([id], b) => run(sb.rpc('transcript_to_book', { p_transcript_id: +id, p_force: b.force === true })));
+  /* 다시 시도 (after-rec 1-2): 자동 단계를 처음부터 다시 '대기'로. 받아 적은 글은 지우지 않는다. */
+  route('POST', '/transcripts/(\\d+)/retry', async ([id]) => run(sb.rpc('transcript_retry', { p_transcript_id: +id })));
   /* 질문 초안 여러 개를 한 번에 승인 (승인은 관리자만, DB 규칙). 고친 문장이 있으면 같이 저장한다. */
   route('POST', '/plans/approve', async (_, b) => {
     await needAdmin();
@@ -281,12 +307,15 @@ const API = (() => {
       run(sb.from('book_projects').select('*').eq('customer_id', id).maybeSingle()),
     ]);
     c.ai_sessions = await aiSessions(sb.from('ai_sessions').select(AI_COLS).eq('customer_id', id));
+    // 녹음 카드 상태 (after-rec recording_cards). 보기가 없으면 null → 화면이 대신 계산한다.
+    const cards = await recordingCards(sb.from('recording_cards').select('*').eq('customer_id', id));
+    const K = cards ? Object.fromEntries(cards.map(k => [k.transcript_id, k])) : {};
     { const { data, error } = await sb.from('voice_clips').select('*').eq('customer_id', id).order('id'); c.clips = error ? [] : data; if (error) console.warn('voice_clips', error.message); }
     c.memory = await memoryOf(id, names);
     c.consents = consents; c.plans = plans; c.book = book; c.owner_name = names[c.owner_id] || '';
     c.stories = stories.map(s => ({ ...s, updated: kst(s.updated_at) }));
     c.transcripts = ts.map(t => ({
-      ...t, created: kst(t.created_at), has_audio: !!t.audio_path,
+      ...t, created: kst(t.created_at), has_audio: !!t.audio_path, card: K[t.id] || null,
       versions: (t.transcript_versions || []).sort((a, b) => b.id - a.id)
         .map(v => ({ id: v.id, clean: v.clean, created: kst(v.created_at), ai: !v.edited_by, editor: v.edited_by ? names[v.edited_by] || '' : 'AI 초안' })),
     }));
@@ -481,9 +510,11 @@ const API = (() => {
     return { ok: true };
   });
 
-  const storyRow = b => ({ title: clean(b.title, 200), era: clean(b.era, 100), tags: clean(b.tags, 300), body: clean(b.body, 200000), sensitive_note: clean(b.sensitive_note, 2000) });
+  // stage(인생 단계)는 화면이 그 칸이 있을 때만 보낸다(stories.stage는 after-rec migration으로 생긴다)
+  const storyRow = b => ({ title: clean(b.title, 200), era: clean(b.era, 100), tags: clean(b.tags, 300), body: clean(b.body, 200000), sensitive_note: clean(b.sensitive_note, 2000), ...('stage' in b ? { stage: stageOrNull(b.stage) } : {}) });
   route('POST', '/customers/(\\d+)/stories', async ([id], b) => {
-    await run(sb.from('stories').insert({ ...storyRow(b), customer_id: +id, transcript_id: b.transcript_id || null, status: '초안' }));
+    const row = storyRow(b); Object.keys(row).forEach(k => { if (!(k in b)) delete row[k]; });
+    await run(sb.from('stories').insert({ ...row, customer_id: +id, transcript_id: b.transcript_id || null, status: '초안' }));
     log('이야기 추가', id);
     return { ok: true };
   });
