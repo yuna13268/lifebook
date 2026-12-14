@@ -102,9 +102,7 @@ function route() {
 let LAST_VIEW = '';
 let SUBNAV = null;  // 화면 함수가 정하는 왼쪽 하위 목록 { title, items: [[주소, 이름, 아이콘, 지금 고른 것]] }
 // 로고: 크림색 원 안에 펼친 책, 그 위에 소리 막대 (브랜드 참고 그림을 단순하게 다시 그림)
-const LOGO = `<svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="23" fill="#FBF3E8" stroke="#E2CDB6"/>
-  <g fill="#B5653A"><rect x="16" y="13" width="2.6" height="7" rx="1.3"/><rect x="20.2" y="9.5" width="2.6" height="10.5" rx="1.3"/><rect x="24.4" y="11.5" width="2.6" height="8.5" rx="1.3"/><rect x="28.6" y="14" width="2.6" height="6" rx="1.3"/></g>
-  <path d="M10 25c5-2 10-1.5 14 1.5 4-3 9-3.5 14-1.5v11c-5-2-10-1.5-14 1.5-4-3-9-3.5-14-1.5z" fill="#7A4A2E"/><path d="M24 26.5v11" stroke="#FBF3E8" stroke-width="1.4"/></svg>`;
+const LOGO = `<img class="logo" src="moaon-logo.png" alt="">`;
 const MENU = [['today', '오늘 할 일', '#/', ''], ['customers', '고객', '#/customers', ''], ['studio', '책 만들기', '#/studio', ''], ['settings', '설정', '#/settings', '']];
 function view(html, active, focus) {
   const admin = isAdmin();

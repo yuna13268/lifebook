@@ -32,7 +32,7 @@ small{font-size:16px}
 aside.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column}
 .side-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--brand-dark);text-decoration:none;min-height:52px;padding:0 6px}
-.brand .logo{width:46px;height:46px;flex:none}
+.brand .logo{width:46px;height:46px;flex:none;object-fit:contain}
 .brand span{font-family:var(--serif);font-weight:800;font-size:25px;display:flex;flex-direction:column;line-height:1.15}
 .brand small{font-family:inherit;font-size:16px;font-weight:600;color:var(--muted)}
 aside.side .menu-btn,aside.side .where{display:none}
